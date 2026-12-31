@@ -1,0 +1,60 @@
+# Pornit manual. Mută eticheta „production” pe o imagine deja testată; serverul o preia singur.
+# Revenirea la o versiune veche se face tot de aici, cu commitul ei.
+name: Publică pe site
+run-name: Publică pe site (${{ inputs.commit }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Commitul de publicat, sau „main” pentru cel mai recent
+        default: main
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  publica:
+    name: Mută eticheta production
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: # aici se oprește și așteaptă aprobarea
+      name: production
+      url: ${{ vars.ADRESA }}
+    permissions:
+      contents: read
+      packages: write # GHCR: imaginea acestui proiect
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CERUT: ${{ inputs.commit }}
+      ADRESA: ${{ vars.ADRESA }}
+    steps:
+      - name: Găsește commitul
+        run: |
+          [[ "$CERUT" =~ ^(main|[0-9a-f]{7,40})$ ]] || { echo "::error::Scrie „main” sau codul unui commit."; exit 1; }
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$CERUT" --jq .sha)
+          stare=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$sha" --jq .status)
+          [[ "$stare" == identical || "$stare" == behind ]] || { echo "::error::Commitul $sha nu face parte din main."; exit 1; }
+          echo "SHA=$sha" >> "$GITHUB_ENV"
+      - name: Mută eticheta
+        run: |
+          imagine="ghcr.io/${GITHUB_REPOSITORY,,}"
+          docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "$GH_TOKEN"
+          docker buildx imagetools inspect "$imagine:sha-$SHA" > /dev/null || { echo "::error::Nu există imagine pentru $SHA. A trecut CI-ul?"; exit 1; }
+          docker buildx imagetools create -t "$imagine:production" "$imagine:sha-$SHA"
+          docker logout ghcr.io
+      - name: Așteaptă versiunea nouă pe site
+        run: |
+          if [[ -z "$ADRESA" ]]; then echo "::warning::Variabila ADRESA lipsește, deci site-ul nu a fost verificat."; exit 0; fi
+          for _ in $(seq 40); do
+            acum=$(curl -fsS -m 10 "${ADRESA%/}/version.json" | jq -r .versiune) || acum="fără răspuns"
+            if [[ "$acum" == "$SHA" ]]; then echo "Pe site: $SHA" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            echo "Pe site: $acum. Aștept."; sleep 15
+          done
+          echo "::error::După 10 minute, site-ul nu are versiunea $SHA. Verifică serverul."; exit 1

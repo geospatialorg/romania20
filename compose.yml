@@ -1,0 +1,17 @@
+# Pornire locală: docker compose up --build -d, apoi http://localhost:5322
+name: romania-delta20
+services:
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      args: { VERSIUNE: "${VERSIUNE:-local}", ADRESA: "${ADRESA:-}" }
+    image: romania-delta20:local
+    ports: ["127.0.0.1:5322:8080"] # doar de pe acest calculator
+    restart: "no"
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777,noexec,nosuid,nodev"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 50

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metodologie, surse și licențe | România Δ20</title>
+<meta name="description" content="De unde vin datele hărții România Δ20, cum au fost calculate, ce limite au și în ce condiții pot fi refolosite.">
+<meta name="theme-color" content="#F6F3EB">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%2324407A'/><path d='M16 7 25 24H7Z' fill='none' stroke='%23E3BC55' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="/src/metodologie.css">
+</head>
+<body>
+<header class="sus"><a class="nume" href="./">România <span>Δ20</span></a><a href="./">Înapoi la hartă</a></header>
+<div class="pagina">
+<nav aria-label="Cuprins">
+  <details open><summary>Cuprins</summary>
+  <ul class="mari"><li><a href="#citire">Cum citești hărțile</a></li><li><a href="#reguli">Reguli comune</a></li><li><a href="#indicatori">Cei 20 de indicatori</a></li></ul>
+  <ul class="teme"><!--cuprins--></ul>
+  <ul class="mari"><li><a href="#licente">Surse și licențe</a></li><li><a href="#refolosire">Cum poți refolosi datele</a></li><li><a href="#tehnologii">Tehnologii folosite</a></li></ul>
+  </details>
+  <script src="/cuprins.js"></script>
+</nav>
+<main>
+<h1>Metodologie, surse și licențe</h1>
+<p class="intro">România Δ20 compară țara din jurul aderării la Uniunea Europeană cu cea de azi, prin 20 de indicatori. Aici găsești sursa, metoda și limitele fiecăruia.</p>
+<p><strong>Harta arată ce s-a schimbat, nu de ce.</strong> Unele schimbări țin direct de aderare, ca fondurile europene sau Natura 2000. Altele au avut și alte cauze: criza din 2009, pandemia, migrația, clima. Diferența dintre doi ani nu măsoară efectul Uniunii.</p>
+
+<section id="citire"><h2>Cum citești hărțile</h2>
+<ul>
+<li><strong>Punctul de plecare</strong> este, de regulă, 2006, ultimul an dinainte de aderare. Unde seria începe mai tîrziu, compararea pornește de la primul an disponibil.</li>
+<li><strong>Punctul de sosire</strong> diferă: unele serii ajung în 2026, altele se opresc în 2021 sau 2022. Anul este scris lîngă fiecare cifră.</li>
+<li><strong>Culorile:</strong> pe hărțile cu creșteri și scăderi, auriul înseamnă creștere, iar albastrul scădere. Nu înseamnă bine sau rău. Pe celelalte hărți, legenda explică nuanțele.</li>
+<li><strong>Nivelul</strong> nu este același peste tot. Unele date există pentru fiecare localitate, altele doar pe județe sau pe cele opt regiuni de dezvoltare. Media unei regiuni nu descrie fiecare localitate din ea.</li>
+<li><strong>Procentele mari</strong> apar des în comunele mici, unde cîteva zeci de oameni schimbă mult rezultatul. Privește și valorile absolute.</li>
+</ul></section>
+
+<section id="reguli"><h2>Reguli comune</h2>
+<ul>
+<li><strong>Data descărcării.</strong> Toate datele au fost descărcate pe 31 decembrie 2026. Instituțiile își pot corecta ulterior seriile.</li>
+<li><strong>Localitățile</strong> sînt cele 3.181 de unități administrative: municipii, orașe și comune. Folosim limitele simplificate de la geo-spatial.org, versiunea din martie 2025. Bucureștiul este o singură unitate.</li>
+<li><strong>Comunele noi.</strong> După 2006, 11 comune s-au desprins din altele. Pentru seriile INS cu valori numerice, comuna nouă și cea veche primesc aceeași valoare, calculată pentru teritoriul lor comun. Altfel, comuna veche ar părea că s-a golit brusc.</li>
+<li><strong>Datele lipsă</strong> nu devin zero. Excepția este harta apei și canalizării, unde lipsa înseamnă „fără rețea raportată”.</li>
+<li><strong>Verificarea.</strong> La fiecare actualizare, teste automate caută ani lipsă, zerouri false și totaluri care nu se potrivesc. Ele nu pot găsi greșelile făcute chiar la sursă.</li>
+</ul></section>
+
+<section id="indicatori"><h2>Cei 20 de indicatori</h2>
+<!--fise-->
+</section>
+
+<section id="licente"><h2>Surse și licențe</h2>
+<p>Condițiile sînt cele afișate de surse pe 31 decembrie 2026. Am modificat datele: le-am selectat, agregat, reproiectat și colorat. Sursele nu răspund de aceste prelucrări și nu susțin proiectul.</p>
+<table><thead><tr><th scope="col">Sursa</th><th scope="col">Pentru</th><th scope="col">Condiții</th></tr></thead><tbody><!--licente--></tbody></table>
+<p>Limite administrative: geo-spatial.org, după ANCPI. © contribuitorii OpenStreetMap. © OpenMapTiles. Conține informații publice în baza Licenței pentru Guvernare Deschisă v1.0.</p>
+</section>
+
+<section id="refolosire"><h2>Cum poți refolosi datele</h2>
+<ul>
+<li><strong>Ia datele de la sursa originală</strong> cînd ai nevoie de valori exacte. Fișierele hărții sînt rotunjite și simplificate pentru afișare.</li>
+<li><strong>Limitele administrative</strong> le poți descărca, în mai multe formate, <a href="https://geo-spatial.org/descarcare/date/administrative-boundaries">de la geo-spatial.org</a>.</li>
+<li><strong>Datele derivate din OpenStreetMap</strong> sînt disponibile sub <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>: <a href="data/autostrazi.geojson" download>autostrăzi și drumuri expres</a>, <a href="data/energie.geojson" download>turbine eoliene și parcuri solare</a> (GeoJSON).</li>
+<li><strong>Pentru Natura 2000</strong>, unde Ministerul Mediului nu precizează o licență, întreabă instituția înainte de o refolosire extinsă.</li>
+</ul></section>
+
+<section id="tehnologii"><h2>Tehnologii folosite</h2>
+<p>Harta e construită în întregime cu programe deschise. Codul ei are licența MIT.</p>
+<table><thead><tr><th scope="col">Tehnologia</th><th scope="col">Pentru</th><th scope="col">Licența</th></tr></thead><tbody><!--tehnologii--></tbody></table>
+<!--texte-->
+</section>
+<footer><p>Un proiect <a href="https://geo-spatial.org">geo-spatial.org</a>. Autor <a href="https://www.linkedin.com/in/vasilecraciunescu/">Vasile Crăciunescu</a> <a class="inapoi" href="./">Înapoi la hartă</a></p></footer>
+</main>
+</div>
+</body>
+</html>

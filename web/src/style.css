@@ -1,0 +1,69 @@
+:root { --hirtie:#F6F3EB; --ridicat:#FFFDF7; --cerneala:#1C2333; --sters:#596078; --linie:#DDD6C5; --albastru:#24407A; --auriu:#CC9C36; --auriu-text:#7A540B; color-scheme:light;
+  font-family:'Archivo Variable',system-ui,sans-serif; font-size:16px; line-height:1.5; color:var(--cerneala); background:var(--hirtie) }
+.noapte { --hirtie:#101B33; --ridicat:#182544; --cerneala:#F0F2F8; --sters:#A9B4CE; --linie:#2A3858; --albastru:#8FB0F5; --auriu:#E3BC55; --auriu-text:#E3BC55; color-scheme:dark }
+* { box-sizing:border-box } [hidden] { display:none!important }
+body { margin:0; background:var(--hirtie); color:var(--cerneala) }
+h1,h2,h3,p,figure,ul { margin:0; padding:0 } button,input,select { font:inherit; color:inherit }
+button { cursor:pointer } :focus-visible { outline:3px solid var(--auriu); outline-offset:2px }
+#scena { display:grid; grid-template-columns:minmax(0,1fr) 420px; height:100dvh }
+#harta-zona { position:relative; overflow:hidden; --taie:50% }
+#harta,#harta-b { position:absolute!important; inset:0 } #harta-b { clip-path:inset(0 0 0 var(--taie)) }
+#panou { overflow-y:auto; padding:24px 28px 32px; background:var(--hirtie); border-left:1px solid var(--linie); transition:background .5s }
+#panou>header { display:flex; justify-content:space-between; align-items:baseline }
+h1 { font-size:1.5rem; font-weight:560; font-stretch:112%; letter-spacing:-.01em } h1 span { color:var(--auriu-text); font-weight:760 }
+#panou>header a { color:var(--sters); font-size:.875rem }
+a { color:inherit; text-underline-offset:3px }
+
+#cerc { display:flex; align-items:center; gap:20px; margin:16px 0 20px }
+.roata { position:relative; width:184px; height:184px; flex:none }
+.roata button { position:absolute; width:23px; height:23px; margin:-11.5px; padding:0; border:0; background:none; border-radius:50% }
+.roata button::after { content:''; position:absolute; inset:6px; border-radius:50%; background:var(--auriu); transition:inset .2s }
+.roata button:hover::after { inset:4px } .roata button[disabled] { cursor:default } .roata button[disabled]::after { inset:8px; background:none; border:1.5px solid var(--sters); opacity:.7 }
+.roata button[aria-current]::after { inset:1px; background:var(--albastru) }
+.roata b { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; font-size:3.4rem; font-weight:700; font-stretch:122%; letter-spacing:-.04em }
+.alege { flex:1; min-width:0; display:grid; gap:8px } .alege label { font-size:.875rem; color:var(--sters) }
+select { width:100%; padding:9px 8px; border:1px solid var(--linie); border-radius:8px; background:var(--ridicat); font-weight:600; text-overflow:ellipsis }
+.alege div { display:flex; gap:8px } .alege div button { flex:1; height:40px; border:1px solid var(--linie); border-radius:8px; background:none; font-size:1.1rem }
+.alege div button:hover { background:var(--ridicat) }
+
+h2 { font-size:1.75rem; line-height:1.12; font-weight:680; font-stretch:108%; letter-spacing:-.02em; text-wrap:balance }
+.cifre { display:flex; gap:28px; margin:16px 0 12px } .cifre strong { display:block; font-size:1.6rem; line-height:1.15; font-weight:600; font-stretch:106%; white-space:nowrap; color:var(--sters) }
+.cifre .acum strong { color:var(--cerneala); font-weight:760 } .cifre span { font-size:.875rem; color:var(--sters) }
+.text { max-width:62ch } figure { margin:20px 0 } figcaption { font-size:.875rem; font-weight:600; margin-bottom:4px } #grafic { min-height:190px }
+details { font-size:.875rem } summary { cursor:pointer; color:var(--sters); padding:4px 0 } .tab { max-height:240px; overflow:auto }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums } th,td { padding:5px 6px; text-align:right; border-bottom:1px solid var(--linie) } th:first-child,td:first-child { text-align:left; padding-left:0 }
+.nota,.sursa { font-size:.875rem; color:var(--sters); margin-top:12px } #panou>footer { margin-top:20px; font-size:.875rem } .nota { padding-top:12px; border-top:1px solid var(--linie) }
+
+.fisa { background:var(--ridicat); border:1px solid var(--linie); border-radius:12px; padding:16px; margin:20px 0; scroll-margin:16px }
+.fisa header { display:flex; justify-content:space-between; gap:12px } .fisa h3 { font-size:1.3rem; line-height:1.2; font-stretch:108% } .fisa header p { color:var(--sters); font-size:.9rem }
+.fisa table { margin:12px 0; font-size:.9rem } .fisa th { font-weight:500; text-align:left; line-height:1.25 } .fisa th button { all:unset; cursor:pointer; text-decoration:underline; text-decoration-color:var(--linie); text-underline-offset:3px } .fisa th button:focus-visible { outline:3px solid var(--auriu) }
+.fisa small { display:block; font-size:.78rem; color:var(--sters); font-weight:400 } .fisa .dif { font-weight:700; white-space:nowrap; padding-right:0 } .fisa .sep th { color:var(--sters); font-size:.8rem; padding-top:14px }
+#inchide { width:36px; height:36px; border:0; border-radius:8px; background:none; font-size:1.5rem; line-height:1 } #inchide:hover { background:var(--hirtie) }
+#copiaza { width:100%; padding:10px; border:0; border-radius:8px; background:var(--albastru); color:var(--hirtie); font-weight:600 }
+
+#cautare { position:absolute; top:16px; left:16px; width:min(300px,calc(100% - 32px)); z-index:5 }
+#cauta { width:100%; padding:11px 14px; border:1px solid var(--linie); border-radius:10px; background:var(--ridicat) } #cauta::placeholder { color:var(--sters); opacity:1 }
+#sugestii { list-style:none; margin-top:6px; background:var(--ridicat); border:1px solid var(--linie); border-radius:10px; overflow:hidden } #sugestii li { padding:9px 14px; cursor:pointer } #sugestii li:hover,#sugestii [aria-selected=true] { background:var(--hirtie) } #sugestii small { display:block; color:var(--sters); font-size:.8rem } #sugestii .gol { cursor:default; color:var(--sters) }
+#legenda { position:absolute; right:16px; top:16px; z-index:3; max-width:min(380px,calc(100% - 350px)); padding:10px 14px 12px; border-radius:10px; background:var(--ridicat); border:1px solid var(--linie); font-size:.85rem; pointer-events:none }
+#leg-titlu { font-weight:600; margin-bottom:8px } #legenda ul { list-style:none; display:flex; flex-wrap:wrap; gap:4px 16px } #legenda li { display:flex; align-items:center; gap:7px } #legenda li i { width:14px; height:14px; border-radius:3px } #legenda li .r { border-radius:50% } #legenda li .l { height:4px; width:20px } #legenda ul+p { margin-top:4px; color:var(--sters) }
+.trepte { display:flex; padding-bottom:18px } .trepte i { flex:1; min-width:42px; height:12px } .trepte em { position:relative; width:0; font-style:normal; color:var(--sters) } .trepte em b { position:absolute; top:14px; left:0; transform:translateX(-50%); font-weight:400; font-size:.78rem; white-space:nowrap }
+.banda { height:12px; width:260px; max-width:100%; border-radius:3px } .capete { display:flex; justify-content:space-between; gap:16px; color:var(--sters); margin-top:3px }
+#timp { position:absolute; left:50%; bottom:34px; transform:translateX(-50%); z-index:4; width:min(600px,calc(100% - 32px)); padding:10px 14px; border-radius:14px; background:var(--ridicat); border:1px solid var(--linie) }
+#varianta { display:flex; gap:6px; margin:0 0 20px } #varianta[hidden] { display:none } #varianta button { flex:1; padding:8px 6px; border:1px solid var(--linie); border-radius:8px; background:none; color:var(--sters); font-size:.9rem; font-weight:560; line-height:1.25 } #varianta small { display:block; font-size:.78rem; font-weight:400 } #varianta button:hover { color:var(--cerneala) } #varianta [aria-pressed=true] { background:var(--albastru); border-color:var(--albastru); color:var(--hirtie) }
+#moduri { display:flex; gap:4px } #moduri button { flex:1; padding:8px 6px; border:0; border-radius:8px; background:none; font-size:.9rem; font-weight:560; color:var(--sters) } #moduri button:hover { color:var(--cerneala) } #moduri [aria-pressed=true] { background:var(--albastru); color:var(--hirtie)!important }
+#axa { display:grid; grid-template-columns:40px 1fr auto; align-items:center; gap:12px; margin-top:8px } #an { width:100%; height:28px; accent-color:var(--auriu); margin:0 }
+#an-text { font-size:1.7rem; line-height:1; font-weight:720; font-stretch:115%; font-variant-numeric:tabular-nums; min-width:3.6ch; text-align:right }
+#reda { width:40px; height:40px; border:0; border-radius:50%; background:var(--auriu); display:grid; place-items:center } #reda::before { content:''; border:solid transparent; border-width:8px 0 8px 13px; border-left-color:#101B33; margin-left:3px } #reda.merge::before { width:12px; height:14px; border:solid #101B33; border-width:0 4px; margin:0 }
+#cortina { position:absolute; z-index:3; top:0; bottom:0; left:var(--taie); width:44px; margin-left:-22px; cursor:ew-resize; touch-action:none } #cortina::before { content:''; position:absolute; left:21px; top:0; bottom:0; width:2px; background:var(--cerneala) }
+#cortina i { position:absolute; top:46%; left:2px; width:40px; height:40px; border-radius:50%; background:var(--auriu); border:2px solid var(--cerneala) } #cortina i::after { content:'↔'; position:absolute; inset:0; display:grid; place-items:center; font-style:normal; color:#101B33; font-size:1.2rem }
+#cortina span { position:absolute; top:calc(46% + 52px); padding:3px 9px; border-radius:7px; background:var(--cerneala); color:var(--hirtie); font-weight:700; font-stretch:112% } #et-a { right:32px } #et-b { left:32px }
+#indiciu { position:absolute; z-index:6; left:0; top:0; width:max-content; max-width:240px; padding:8px 12px; border-radius:8px; background:var(--cerneala); color:var(--hirtie); font-size:.875rem; pointer-events:none; display:grid } #indiciu .dif { font-weight:700 }
+#mesaj { position:absolute; z-index:9; left:50%; top:40%; transform:translate(-50%,-50%); padding:14px 20px; border-radius:10px; background:var(--cerneala); color:var(--hirtie) }
+.noapte .maplibregl-ctrl-attrib { color:#C3CCE0; background:#182544cc } .noapte .maplibregl-ctrl-attrib a { color:#C3CCE0 } .noapte .maplibregl-ctrl-attrib-button { filter:invert(1) }
+
+@media (max-width:860px) {
+  #scena { display:block; height:auto } #harta-zona { height:max(72dvh,min(540px,85dvh)); position:sticky; top:0 } #panou { position:relative; z-index:7; border-left:0; border-top:1px solid var(--linie); border-radius:18px 18px 0 0; margin-top:-16px; padding:20px 18px 32px; overflow:visible }
+  #legenda { top:70px; left:16px; right:16px; max-width:none; padding:8px 12px; font-size:.8rem } #timp { bottom:80px } #harta-zona .maplibregl-ctrl-bottom-right { bottom:18px } #harta-zona .maplibregl-ctrl-attrib { font-size:10.5px } #cautare { width:calc(100% - 32px) } .banda { width:100% } #moduri button { font-size:.84rem; white-space:nowrap; padding:9px 4px }
+}
+@media (max-width:420px) { #cerc { gap:12px } .roata { margin-left:-10px } h2 { font-size:1.55rem } .cifre { gap:20px } .cifre strong { font-size:1.35rem } }
+@media (prefers-reduced-motion:reduce) { * { transition:none!important } }

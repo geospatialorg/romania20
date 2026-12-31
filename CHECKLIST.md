@@ -1,0 +1,111 @@
+# România Δ20: checklist
+
+Bifăm un pas doar după ce a fost verificat. Detalii în [docs/PLAN.md](docs/PLAN.md) și [docs/DEPLOY.md](docs/DEPLOY.md).
+
+## 0. Decizii
+- [x] Inventarul celor 316 straturi analizat
+- [ ] Inventarul CSV salvat în `docs/inventar/` (copia temporară a dispărut; îl pune Vasile)
+- [x] Sursele principale interogate
+- [x] Lista celor 20 de indicatori aprobată
+- [ ] Strategia și data de lansare
+- [x] Repository public; licență MIT pentru cod și notă despre date ([DATE.md](DATE.md))
+- [ ] Adresa web, limba și ortografia
+
+## 1. Fundația locală
+- [x] Repository git, structura de foldere, `.gitignore`
+- [x] Instalat `tippecanoe`
+- [x] Proiect Python (`uv`) și proiect web (Vite + TypeScript)
+- [x] Limite UAT, județe și regiuni, cu coduri SIRUTA și NUTS, versiune de referință fixată
+- [x] Tabel de corespondență pentru UAT-uri modificate
+- [x] Validări automate ale datelor (`uv run pytest etl -q`)
+- [x] Clienți reutilizabili pentru Eurostat și INS TEMPO
+
+## 2. Pilotul
+- [x] Date: populația pe UAT (1)
+- [x] Comutator între populația după domiciliu și cea rezidentă
+- [x] Date: lumina nopții (9), după comparația celor două surse
+- [x] Date: autostrăzi și drumuri expres (12), cu data deschiderii pe tronson
+- [x] Stil OpenFreeMap recolorat
+- [x] Hartă, selector de an, legendă, grafic Plotly
+- [x] Comparația „atunci / acum”
+- [x] Verificat pe telefon și pe desktop
+- [ ] **Designul aprobat de Vasile**
+
+## 3. Restul indicatorilor
+Fiecare se bifează după: date descărcate, validate, licență notată, hartă, grafic, text.
+
+- [x] 2. Îmbătrînirea
+- [x] 3. Românii din Europa
+- [x] 4. Speranța de viață
+- [x] 5. PIB pe locuitor față de UE
+- [x] 6. Salariații
+- [x] 7. Fondurile europene
+- [x] 8. Turismul
+- [x] 10. Suprafețele construite
+- [x] 11. Locuințele
+- [x] 13. Apa și canalizarea
+- [x] 14. Internetul în gospodării
+- [x] 15. Zborurile
+- [x] 16. Cercetarea europeană
+- [x] 17. Eolian și solar
+- [x] 18. Pierderea acoperirii arboricole
+- [x] 19. Natura 2000
+- [x] 20. Temperatura, din gridurile Meteo România
+
+- [ ] De urmărit: fondurile UE după 2022 și suprafețele construite după 2021, cînd apar date noi
+
+## 4. Aplicația completă
+- [x] Deschiderea animată a luminilor și navigația cu 20 de puncte
+- [ ] Modul poveste și modul explorare
+- [x] Căutarea localității și fișa Δ20
+- [x] Linkuri directe către indicator, an și localitate
+- [x] Imagine și etichete pentru rețelele sociale
+- [x] Pornirea cu prima hartă, Populația
+- [x] Tehnologiile și licențele lor, în pagina de metodologie
+- [x] Google Analytics, cu ID-ul geo-spatial.org; vizitele de pe localhost nu se măsoară
+- [ ] Vizitele reale, văzute în Google Analytics după lansare
+- [x] Pagina de metodologie, surse și licențe
+- [x] Condițiile INS: Licența pentru o Guvernare Deschisă
+- [ ] Condițiile pentru Natura 2000, clarificate cu Ministerul Mediului
+- [x] Limitele GISCO înlocuite cu cele de la geo-spatial.org (date ANCPI, geometrie simplificată)
+- [ ] Accesibilitate: tastatură, contrast, daltonism, mișcare redusă
+- [x] Pe telefon, în portret, țara se vede întreagă între legendă și panoul cu anii
+- [ ] Pe telefon, în peisaj: legenda și panoul cu anii acoperă harta
+- [ ] Performanță pe telefon
+- [ ] Textele revizuite de Vasile
+
+## 5. Docker, local
+- [x] Imagine în mai multe etape, rulată fără root
+- [x] `docker compose up` pornește aplicația local
+- [x] Healthcheck, `version.json`, cereri parțiale pentru PMTiles
+- [x] Test de pornire (`deploy/verifica.py`), refolosibil în CI
+- [x] Politică de securitate a conținutului: sînt permise doar OpenFreeMap și Google Analytics
+
+## 6. GitHub și CI
+- [x] Workflow-urile scrise și probate local, inclusiv imaginea x86 (`.github/workflows/`)
+- [x] Ghid pas cu pas ([docs/GITHUB.md](docs/GITHUB.md))
+- [ ] Variabila `ADRESA`, pentru etichetele sociale
+- [x] Adresa de e-mail din commituri: Gmail, aleasă de Vasile
+- [x] Primul commit, local
+- [x] Licențele bibliotecilor, publicate cu site-ul
+- [ ] Repository creat și cod urcat
+- [ ] CI la fiecare PR: lint, tipuri, teste, validarea datelor, build, test de pornire (scris; se bifează după prima rulare în GitHub)
+- [ ] Ramura `main` protejată
+- [ ] Imaginea publicată în GHCR, etichetată cu codul commitului
+- [ ] Mediul `production` cu aprobare manuală
+
+## 7. Serverul
+- [ ] Clarificat cine administrează Cloudflare și ce rulează deja pe server
+- [ ] Tunel și hostname public
+- [ ] `compose` pe server, fără porturi publicate
+- [ ] Scriptul și timerul de actualizare
+- [ ] Primul deploy automat, verificat prin `version.json`
+- [ ] Revenirea la versiunea anterioară, testată efectiv
+
+## 8. Lansarea
+- [ ] Cache și antete de securitate în Cloudflare
+- [ ] Test de încărcare și monitorizare
+- [ ] Statistici de trafic fără cookie-uri
+- [ ] Articol pe geo-spatial.org
+- [ ] Lansare
+- [ ] Calendar pentru actualizarea datelor

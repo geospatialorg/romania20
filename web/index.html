@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>România Δ20: ce s-a schimbat în 20 de ani de Uniune Europeană</title>
+<meta name="description" content="Hartă interactivă a schimbărilor din România de la aderarea la Uniunea Europeană. Un proiect geo-spatial.org.">
+<meta name="theme-color" content="#F6F3EB">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%2324407A'/><path d='M16 7 25 24H7Z' fill='none' stroke='%23E3BC55' stroke-width='3'/></svg>">
+</head>
+<body>
+<main id="scena">
+  <section id="harta-zona" aria-label="Hartă">
+    <div id="harta"></div>
+    <div id="harta-b" aria-hidden="true"></div>
+    <div id="cortina" role="slider" tabindex="0" aria-label="Poziția comparației" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" hidden><span id="et-a"></span><i></i><span id="et-b"></span></div>
+    <div id="cautare">
+      <input id="cauta" type="search" placeholder="Caută localitatea ta" aria-label="Caută localitatea ta" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugestii">
+      <ul id="sugestii" role="listbox" hidden></ul>
+    </div>
+    <div id="legenda" aria-live="polite"></div>
+    <div id="timp">
+      <div id="moduri" role="group" aria-label="Mod de afișare"></div>
+      <div id="axa">
+        <button id="reda" type="button" aria-label="Redă anii"></button>
+        <input id="an" type="range" step="1" aria-label="Anul">
+        <output id="an-text" for="an"></output>
+      </div>
+    </div>
+    <div id="indiciu" hidden></div>
+    <p id="mesaj" role="status" hidden></p>
+  </section>
+  <aside id="panou">
+    <header>
+      <h1>România <span>Δ20</span></h1>
+      <a href="https://geo-spatial.org">geo-spatial.org</a>
+    </header>
+    <nav id="cerc" aria-label="Cei 20 de indicatori"></nav>
+    <div id="varianta" role="group" aria-label="Tipul populației" hidden></div>
+    <article id="continut" aria-live="polite"></article>
+    <footer><a href="metodologie.html">Metodologie, surse și licențe</a></footer>
+  </aside>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

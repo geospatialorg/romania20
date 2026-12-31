@@ -1,0 +1,56 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { defineConfig, type Plugin } from 'vite';
+import { cuprins, fise, licente, tehnologii, texteLicente } from './src/metoda.ts';
+
+const cale = (p: string) => new URL(p, import.meta.url).pathname;
+const ani = (id: string): number[] => { const f = cale(`./public/data/${id}.json`); if (!existsSync(f)) throw new Error(`Lipsește ${f}`); return JSON.parse(readFileSync(f, 'utf8')).ani; };
+
+/** Pagina de metodologie se scrie la build din aceleași definiții ca harta, deci merge și fără JavaScript. */
+const metodologie: Plugin = { name: 'metodologie', transformIndexHtml: { order: 'pre', handler(html, ctx) {
+  if (!ctx.filename.endsWith('metodologie.html')) return html;
+  return html.replace('<!--cuprins-->', cuprins()).replace('<!--fise-->', () => fise(ani)).replace('<!--licente-->', () => licente())
+    .replace('<!--tehnologii-->', () => tehnologii()).replace('<!--texte-->', () => texteLicente(biblioteci()));
+} } };
+
+/** Bibliotecile livrate cu site-ul. Build-ul cade dacă lipsește textul unei licențe. */
+function biblioteci() {
+  const pachete: Record<string, { version: string; license?: string; dev?: boolean }> = JSON.parse(readFileSync(cale('./package-lock.json'), 'utf8')).packages;
+  const b = Object.entries(pachete).filter(([k, p]) => k && !p.dev && !k.includes('@types/')).map(([k, p]) => {
+    const nume = k.split('node_modules/').pop()!, dosar = cale(`./${k}`);
+    const fisier = existsSync(dosar) && readdirSync(dosar).find((f) => /^(licen[cs]e|copying)/i.test(f));
+    const sursa = fisier ? `${dosar}/${fisier}` : cale(`./licente/${nume}.txt`);
+    if (!existsSync(sursa)) throw new Error(`Lipsește textul licenței pentru ${nume}`);
+    return { nume: `${nume} ${p.version} (${p.license})`, text: readFileSync(sursa, 'utf8').trim() };
+  });
+  return [...b, { nume: 'Stilul hărții de fundal, Positron (BSD-3-Clause, CC BY 4.0)', text: readFileSync(cale('./licente/stil-positron.txt'), 'utf8').trim() }];
+}
+
+// Rețelele sociale cer adrese complete, deci imaginea de distribuire are nevoie de adresa publică a site-ului.
+const ADRESA = (process.env.ADRESA || 'http://localhost:5322').replace(/\/+$/, '');
+// Amprentele acestor două texte apar în politica de securitate din deploy/nginx.conf; dacă le schimbi, schimbă-le și acolo.
+const ANALYTICS = 'window.dataLayer=window.dataLayer||[],"function"!=typeof window.gtag&&(window.gtag=function(){window.dataLayer.push(arguments)})';
+// Aceeași proprietate ca geo-spatial.org. Vizitele de pe localhost nu se măsoară.
+const MASURARE = '/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)||(gtag("js",new Date),gtag("config","G-68DEKWGBTM",{anonymize_ip:!0}))';
+
+/** Google Analytics și etichetele pentru rețelele sociale, aceleași în toate paginile. */
+const antet: Plugin = { name: 'antet', configResolved(c) {
+  if (c.command === 'build' && !process.env.ADRESA) c.logger.warn(`ADRESA lipsește: etichetele sociale folosesc ${ADRESA}`);
+}, transformIndexHtml(html, ctx) {
+  const ia = (r: RegExp) => { const m = r.exec(html); if (!m) throw new Error(`${ctx.path}: lipsește ${r}`); return m[1]; };
+  const titlu = ia(/<title>(.+?)<\/title>/), descriere = ia(/<meta name="description" content="(.+?)">/);
+  const url = `${ADRESA}${ctx.path.replace(/index\.html$/, '')}`, imagine = `${ADRESA}/distribuire.jpg`, alt = 'Harta României pe localități, cu creșterile de populație în auriu și scăderile în albastru';
+  const meta = (cheie: 'property' | 'name', o: Record<string, string>) => Object.entries(o).map(([k, content]) => ({ tag: 'meta', attrs: { [cheie]: k, content } }));
+  return [
+    { tag: 'script', children: ANALYTICS },
+    { tag: 'script', attrs: { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-68DEKWGBTM' } },
+    { tag: 'script', children: MASURARE },
+    { tag: 'link', attrs: { rel: 'canonical', href: url } },
+    ...meta('name', { author: 'Vasile Crăciunescu' }),
+    ...meta('property', { 'og:type': 'website', 'og:site_name': 'geo-spatial.org', 'og:locale': 'ro_RO', 'og:title': titlu, 'og:description': descriere, 'og:url': url,
+      'og:image': imagine, 'og:image:type': 'image/jpeg', 'og:image:width': '1200', 'og:image:height': '630', 'og:image:alt': alt }),
+    ...meta('name', { 'twitter:card': 'summary_large_image', 'twitter:site': '@geospatialorg', 'twitter:title': titlu, 'twitter:description': descriere, 'twitter:image': imagine, 'twitter:image:alt': alt }),
+  ].map((t) => ({ ...t, injectTo: 'head' as const }));
+} };
+
+export default defineConfig({ base: './', plugins: [metodologie, antet], worker: { format: 'es' }, optimizeDeps: { exclude: ['maplibre-gl'] },
+  build: { target: 'es2022', chunkSizeWarningLimit: 1500, rolldownOptions: { input: { harta: cale('./index.html'), metodologie: cale('./metodologie.html') } } } });

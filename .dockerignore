@@ -1,0 +1,8 @@
+# lista albă: în construcție intră doar ce e trecut mai jos (data/raw are gigaocteți)
+*
+!deploy/nginx.conf
+!web
+web/node_modules
+web/dist
+**/.DS_Store
+**/.env*

@@ -1,0 +1,93 @@
+# Rulează la fiecare pull request și la fiecare schimbare din main.
+# Pe main, imaginea care a trecut testele ajunge și în registrul GitHub. Site-ul nu se schimbă de aici.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {} # nimic implicit; fiecare job cere doar ce îi trebuie
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  date:
+    name: Cod Python și date
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.7"
+          enable-cache: false
+      - name: Stilul codului
+        run: uv run --locked --only-group dev ruff check etl deploy
+      - name: Datele hărții
+        run: uv run --locked --only-group dev pytest etl -q
+
+  imagine:
+    name: Imagine și test de pornire
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      VERSIUNE: ${{ github.sha }}
+      ADRESA: ${{ vars.ADRESA }} # adresa publică, pentru etichetele sociale
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Construiește (include verificarea tipurilor TypeScript)
+        run: docker compose build
+      - name: Pornește
+        run: docker compose up -d --wait --wait-timeout 60
+      - name: Verifică
+        run: python3 deploy/verifica.py http://localhost:5322 "$VERSIUNE"
+      - name: Jurnalul containerului
+        if: failure()
+        run: docker compose logs
+      - name: Salvează imaginea testată
+        if: github.event_name == 'push'
+        run: docker save romania-delta20:local -o "$RUNNER_TEMP/imagine.tar"
+      - if: github.event_name == 'push'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: imagine
+          path: ${{ runner.temp }}/imagine.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  # Job separat: doar aici există drept de scriere, iar aici nu rulează cod din npm sau PyPI.
+  publica:
+    name: Publică imaginea în GHCR
+    if: github.event_name == 'push'
+    needs: [date, imagine]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      packages: write # GHCR: imaginea acestui proiect
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: imagine
+          path: ${{ runner.temp }}
+      - name: Urcă
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          imagine="ghcr.io/${GITHUB_REPOSITORY,,}:sha-$GITHUB_SHA"
+          docker load -i "$RUNNER_TEMP/imagine.tar"
+          docker tag romania-delta20:local "$imagine"
+          docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "$TOKEN"
+          docker push "$imagine"
+          docker logout ghcr.io
+          echo "Imaginea testată: \`$imagine\`. Ca să ajungă pe site, rulează workflow-ul „Publică pe site”." >> "$GITHUB_STEP_SUMMARY"
