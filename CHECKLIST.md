@@ -88,7 +88,7 @@ Fiecare se bifează după: date descărcate, validate, licență notată, hartă
 - [x] Adresa de e-mail din commituri: Gmail, aleasă de Vasile
 - [x] Primul commit, local
 - [x] Licențele bibliotecilor, publicate cu site-ul
-- [ ] Repository creat și cod urcat
+- [x] Repository creat și cod urcat: [geospatialorg/romania20](https://github.com/geospatialorg/romania20)
 - [ ] CI la fiecare PR: lint, tipuri, teste, validarea datelor, build, test de pornire (scris; se bifează după prima rulare în GitHub)
 - [ ] Ramura `main` protejată
 - [ ] Imaginea publicată în GHCR, etichetată cu codul commitului

@@ -26,10 +26,8 @@ Dacă da, sari peste pasul 3 și urmează [varianta cu tunelul existent](#dacă-
 
 ## 1. Copiază fișierele
 
-Înlocuiește `PROPRIETAR` cu numele contului sau al organizației:
-
 ```bash
-git clone --depth 1 https://github.com/PROPRIETAR/romania-delta20.git ~/romania-delta20
+git clone --depth 1 https://github.com/geospatialorg/romania20.git ~/romania-delta20
 ```
 
 ```bash
@@ -56,13 +54,13 @@ sudo install -m 600 exemplu.env /opt/romania-delta20/.env
 sudo install -m 644 romania-delta20.service romania-delta20.timer /etc/systemd/system/
 ```
 
-## 2. Completează adresa imaginii
+## 2. Verifică setările
 
 ```bash
 sudo nano /opt/romania-delta20/.env
 ```
 
-La `IMAGINE` scrii adresa din GHCR, **cu litere mici** și fără etichetă.
+`IMAGINE` e deja completată cu adresa din GHCR. Dacă nu pornești tunelul de aici, ștergi rîndul `COMPOSE_PROFILES`.
 
 ## 3. Creează tunelul
 

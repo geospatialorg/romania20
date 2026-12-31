@@ -97,7 +97,7 @@ git commit -m "Prima versiune România Δ20"
 ```
 
 ```bash
-git remote add origin git@github.com:PROPRIETAR/romania-delta20.git
+git remote add origin git@github.com:geospatialorg/romania20.git
 ```
 
 ```bash
