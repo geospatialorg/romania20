@@ -1,0 +1,11 @@
+[Unit]
+Description=România Δ20: caută o versiune nouă la fiecare 2 minute
+
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=2min
+AccuracySec=5s
+RandomizedDelaySec=15s
+
+[Install]
+WantedBy=timers.target

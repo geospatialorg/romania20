@@ -23,15 +23,11 @@ Căile sînt din `web/public/data`.
 | `construit/`, `construit.json` | Ren, Huang, Yang și Zhou, [GISA-new](https://doi.org/10.5281/zenodo.14848113) | CC BY 4.0 |
 | `padure/`, `padure.json` | Hansen/UMD/Google/USGS/NASA, [Global Forest Change v1.13](https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html) | CC BY 4.0 |
 | `temperatura/`, `temperatura.json` | [Meteo România](https://opendata.geo.meteoromania.ro/catalog/ro.anm.grid.daily.geozarr/), date gridate zilnice | CC BY 4.0 |
-| `natura.pmtiles`, `natura.json` | [Ministerul Mediului, Apelor și Pădurilor](https://mmediu.ro/portal-gis/date-spatiale/arii-naturale-protejate-de-interes-national-si-international/) | **nicio licență precizată** de sursă |
+| `natura.pmtiles`, `natura.json` | [Ministerul Mediului, Apelor și Pădurilor](https://mmediu.ro/portal-gis/date-spatiale/arii-naturale-protejate-de-interes-national-si-international/) | libere: limitele fac parte din acte normative |
 
 Conține informații publice în baza Licenței pentru Guvernare Deschisă v1.0.
 
 `web/public/stil.json` este adaptat după stilul [Positron din OpenMapTiles](https://github.com/openmaptiles/positron-gl-style), prin OpenFreeMap: cod BSD 3-Clause, design CC BY 4.0. Harta de fundal: © OpenMapTiles, date © contribuitorii OpenStreetMap.
-
-## Un punct nelămurit
-
-**Natura 2000.** Ministerul publică fișierele fără să precizeze condițiile. E de cerut o confirmare scrisă.
 
 ## Bibliotecile
 

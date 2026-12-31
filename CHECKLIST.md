@@ -66,7 +66,7 @@ Fiecare se bifează după: date descărcate, validate, licență notată, hartă
 - [ ] Vizitele reale, văzute în Google Analytics după lansare
 - [x] Pagina de metodologie, surse și licențe
 - [x] Condițiile INS: Licența pentru o Guvernare Deschisă
-- [ ] Condițiile pentru Natura 2000, clarificate cu Ministerul Mediului
+- [x] Condițiile pentru Natura 2000: limitele fac parte din acte normative, deci sînt libere
 - [x] Limitele GISCO înlocuite cu cele de la geo-spatial.org (date ANCPI, geometrie simplificată)
 - [ ] Accesibilitate: tastatură, contrast, daltonism, mișcare redusă
 - [x] Pe telefon, în portret, țara se vede întreagă între legendă și panoul cu anii
@@ -98,7 +98,8 @@ Fiecare se bifează după: date descărcate, validate, licență notată, hartă
 - [ ] Clarificat cine administrează Cloudflare și ce rulează deja pe server
 - [ ] Tunel și hostname public
 - [ ] `compose` pe server, fără porturi publicate
-- [ ] Scriptul și timerul de actualizare
+- [x] Scriptul, timerul și `compose` pentru server, probate pe un server simulat
+- [ ] Instalarea pe serverul real, după `docs/SERVER.md`
 - [ ] Primul deploy automat, verificat prin `version.json`
 - [ ] Revenirea la versiunea anterioară, testată efectiv
 

@@ -30,6 +30,8 @@ jobs:
           enable-cache: false
       - name: Stilul codului
         run: uv run --locked --only-group dev ruff check etl deploy
+      - name: Verifică scriptul pentru server
+        run: shellcheck deploy/server/actualizeaza.sh
       - name: Datele hărții
         run: uv run --locked --only-group dev pytest etl -q
 

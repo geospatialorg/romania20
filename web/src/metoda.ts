@@ -14,7 +14,7 @@ const LICENTE: Record<string, { nume: string; pentru: string; conditii: string; 
   gisa: { nume: 'Ren, Huang, Yang și Zhou, GISA-new', pentru: 'suprafețele construite', conditii: 'CC BY 4.0. DOI 10.5281/zenodo.14848113', url: 'https://doi.org/10.5281/zenodo.14848113' },
   hansen: { nume: 'Hansen/UMD/Google/USGS/NASA, Global Forest Change v1.13', pentru: 'pierderea acoperirii arboricole', conditii: 'CC BY 4.0.', url: 'https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html' },
   anm: { nume: 'Meteo România, date gridate zilnice', pentru: 'temperatura', conditii: 'CC BY 4.0.', url: 'https://opendata.geo.meteoromania.ro/catalog/ro.anm.grid.daily.geozarr/' },
-  mediu: { nume: 'Ministerul Mediului, Apelor și Pădurilor', pentru: 'Natura 2000', conditii: 'Pagina de descărcare nu precizează o licență. Folosim datele cu menționarea sursei.', url: 'https://mmediu.ro/portal-gis/date-spatiale/arii-naturale-protejate-de-interes-national-si-international/' },
+  mediu: { nume: 'Ministerul Mediului, Apelor și Pădurilor', pentru: 'Natura 2000', conditii: 'Limitele siturilor fac parte din acte normative și sînt libere. Menționăm sursa.', url: 'https://mmediu.ro/portal-gis/date-spatiale/arii-naturale-protejate-de-interes-national-si-international/' },
   aeroporturi: { nume: 'OurAirports', pentru: 'poziția aeroporturilor', conditii: 'Domeniu public.', url: 'https://ourairports.com/data/' },
   fundal: { nume: 'OpenFreeMap și OpenMapTiles', pentru: 'harta de fundal', conditii: 'Mențiunea © OpenMapTiles este obligatorie; cea pentru OpenFreeMap este opțională.', url: 'https://openfreemap.org/' },
 };

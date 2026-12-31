@@ -1,0 +1,36 @@
+# Pe server, în /opt/romania-delta20. Niciun port publicat: site-ul e accesibil doar prin tunel.
+name: romania-delta20
+services:
+  web:
+    image: ${IMAGINE:?Completează IMAGINE în .env}:activ # etichetă locală, pusă de actualizeaza.sh
+    pull_policy: never
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777,noexec,nosuid,nodev"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 50
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+
+  # Pornește doar cu COMPOSE_PROFILES=tunel în .env. Dacă serverul are deja un cloudflared, vezi docs/SERVER.md.
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
+    profiles: [tunel]
+    command: tunnel --no-autoupdate --metrics 127.0.0.1:20241 run
+    environment: { TUNNEL_TOKEN_FILE: /run/secrets/tunel }
+    secrets: [tunel]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    healthcheck:
+      test: [CMD, cloudflared, tunnel, --metrics, "127.0.0.1:20241", ready]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+
+secrets:
+  tunel: { file: ./tunel.token }

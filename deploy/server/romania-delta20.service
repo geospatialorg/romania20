@@ -1,0 +1,26 @@
+[Unit]
+Description=România Δ20: preia versiunea aprobată
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/romania-delta20/actualizeaza.sh
+TimeoutStartSec=10min
+StateDirectory=romania-delta20
+Environment=HOME=/root
+
+# Scriptul are nevoie doar de Docker. Descărcările le face serviciul Docker, nu scriptul.
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX
+LockPersonality=yes

@@ -48,33 +48,12 @@ Workflow-urile sînt explicate pas cu pas în [GITHUB.md](GITHUB.md).
 
 ### Pe server
 
-```yaml
-# compose.yml
-services:
-  web:
-    image: ghcr.io/ORGANIZATIE/romania-delta20:production
-    restart: unless-stopped
-    read_only: true
-    tmpfs: [/tmp]
-    cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
-    # fără "ports:", containerul nu e accesibil din afară
+Fișierele sînt în `deploy/server`, iar pașii de instalare în [SERVER.md](SERVER.md):
 
-  cloudflared:
-    image: cloudflare/cloudflared:VERSIUNE_FIXATA
-    restart: unless-stopped
-    command: tunnel --no-autoupdate run
-    environment:
-      TUNNEL_TOKEN: ${TUNNEL_TOKEN}   # în .env pe server, niciodată în git
-```
-
-Dacă pe server rulează deja un `cloudflared`, îl folosim pe acela și scoatem al doilea serviciu.
-
-```bash
-docker compose pull --quiet web && docker compose up -d web
-```
-
-Comanda de mai sus este rulată de un timer systemd.
+- `compose.yml`: site-ul și, opțional, `cloudflared`; niciun port publicat;
+- `actualizeaza.sh`: preia versiunea aprobată și revine la cea veche dacă noua versiune nu pornește;
+- `romania-delta20.service` și `.timer`: rulează scriptul la 2 minute, cu drepturi restrînse;
+- `exemplu.env`: adresa imaginii. Tokenul tunelului stă separat, în `tunel.token`, doar pe server.
 
 ### În Cloudflare
 
@@ -106,7 +85,7 @@ Host ssh-deploy.DOMENIU
 
 ## Ce faci tu și ce pregătesc eu
 
-- **Tu:** conturile, tokenurile, politicile Cloudflare și aprobările. Nu îmi trimite secrete în chat; le pui direct în GitHub sau în `.env` pe server.
+- **Tu:** conturile, tokenurile, politicile Cloudflare și aprobările. Nu îmi trimite secrete în chat; le pui direct în GitHub sau în `tunel.token`, pe server.
 - **Eu:** Dockerfile, compose, workflow-uri, scriptul de actualizare, timerul și instrucțiunile exacte pentru fiecare ecran.
 
 ## Surse

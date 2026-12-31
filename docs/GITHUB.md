@@ -70,8 +70,6 @@ Fă pașii în ordine. Nu e nevoie de niciun secret: Actions primește automat u
 
 Am ales **public**. Codul are licența MIT ([LICENSE](../LICENSE)), iar datele păstrează condițiile surselor, descrise fișier cu fișier în [DATE.md](../DATE.md).
 
-Un singur punct e nelămurit: pentru Natura 2000, Ministerul Mediului nu precizează condițiile. Cere o confirmare scrisă, de preferat înainte de primul push: ce urci o dată rămîne în istoricul git.
-
 ### 2. Ascunde-ți adresa de e-mail
 
 Fiecare commit conține adresa ta, iar într-un repository public o vede oricine. În GitHub, la **Settings → Emails**, bifează „Keep my email addresses private”. Copiază adresa `…@users.noreply.github.com` de acolo și folosește-o doar în acest proiect:

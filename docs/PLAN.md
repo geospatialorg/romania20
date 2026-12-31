@@ -86,7 +86,8 @@ Reguli editoriale:
 Pagina publică `web/metodologie.html` listează toate condițiile, verificate la surse pe 31 decembrie 2026. Trei lucruri contează pentru lansare:
 
 - **Limitele administrative** vin de la [geo-spatial.org](https://geo-spatial.org/descarcare/date/administrative-boundaries), nu de la GISCO, a cărui licență nu permite clar redistribuirea într-un repository public.
-- **INS și Ministerul Mediului:** nu am găsit o licență explicită. Folosim datele cu menționarea sursei.
+- **INS:** datele sînt sub Licența pentru o Guvernare Deschisă.
+- **Natura 2000:** limitele siturilor fac parte din acte normative, deci sînt libere. Menționăm sursa.
 - **OpenStreetMap:** fișierele cu autostrăzi și parcuri eoliene și solare rămîn sub ODbL.
 
 Textele se scriu la build din `web/src/metoda.ts` și `web/src/indicatori.ts`. Un indicator fără metodă oprește build-ul.
