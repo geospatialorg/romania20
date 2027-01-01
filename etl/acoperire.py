@@ -1,6 +1,7 @@
 """Suprafețele construite (GISA-new) și pierderea acoperirii arboricole (Hansen), agregate la ~500 m și pe UAT."""
 import json
 import sys
+import urllib.request
 
 import geopandas as gpd
 import numpy as np
@@ -56,21 +57,32 @@ def scrie(nume, ani, v, cifre, colturi, **extra):
         "national": {"ani": ani, "v": cifre}, **extra}, separators=(",", ":")))
 
 
+def impermeabil():
+    """Terenul impermeabilizat, km²: Eurostat sdg_11_32, din seria Copernicus armonizată. A doua estimare, pentru comparație."""
+    url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_32?format=JSON&geo=RO&unit=KM2"
+    d = json.load(urllib.request.urlopen(url, timeout=60))
+    an = d["dimension"]["time"]["category"]["index"]
+    return {"ani": [int(a) for a in an], "v": [d["value"].get(str(i)) for i in an.values()]}
+
+
 def construit():
     cel, pu, total, tr = histograme(ROOT / "data/raw/gisa/60N_20E.tif")
     cod = {a: a - 1982 for a in range(2006, 2022)}  # 1=1972, 2=1978, 3=1985, 4=1986 ... 39=2021
     ani, kb = list(cod), 0
     f = {a: cel[..., 1 : k + 1].sum(-1) / F**2 * 100 for a, k in cod.items()}
-    ALB = [(0, (58, 95, 176, 0)), (1.5, (120, 148, 205, 60)), (8, (88, 120, 190, 170)), (30, (44, 76, 150, 235)), (70, (22, 38, 84, 255))]
-    AUR = [(0, (204, 156, 54, 0)), (1, (222, 184, 98, 70)), (5, (204, 156, 54, 200)), (15, (160, 108, 20, 245)), (40, (92, 58, 6, 255))]
+    # „An cu an”: culoare exact proporțională cu suprafața. „Schimbarea”: de trei ori mai tare, scris în legendă, peste ce era construit în 2006.
+    ALB, GRI = [(0, (30, 52, 112, 0)), (100, (30, 52, 112, 255))], [(0, (138, 150, 178, 0)), (100, (138, 150, 178, 255))]
+    AUR = [(0, (190, 104, 0, 0)), (100 / 3, (190, 104, 0, 255))]
     for a in ani:
-        img, colturi = to_mercator(f[a], tr, 1000)
-        kb += webp(ramp(img, ALB), WEB / f"construit/{a}.webp", 72) // 1024
-    img, _ = to_mercator(f[2021] - f[2006], tr, 1000)
-    kb += webp(ramp(img, AUR), WEB / "construit/delta.webp", 72) // 1024
+        img, colturi = to_mercator(f[a], tr, 1400)
+        kb += webp(ramp(img, ALB), WEB / f"construit/{a}.webp", 72, 75) // 1024
+    kb += webp(ramp(to_mercator(f[2006], tr, 1400)[0], GRI), WEB / "construit/fond.webp", 72, 75) // 1024
+    img, _ = to_mercator(f[2021] - f[2006], tr, 1400)
+    kb += webp(ramp(img, AUR), WEB / "construit/delta.webp", 72, 75) // 1024
     v = np.stack([pu[:, 1 : k + 1].sum(1) * 100 for k in cod.values()], 1).round(0)  # hectare
     nat = [round(float(x) / 100) for x in v.sum(0)]
-    scrie("construit", ani, v, nat, colturi)
+    scrie("construit", ani, v, nat, colturi, fond=True,
+          serii=[{"nume": "GISA, ca pe hartă", "ani": ani, "v": nat}, {"nume": "Copernicus", **impermeabil()}])
     nume = dict(zip(uat.siruta, uat.nume, strict=True))
     top = np.argsort(v[:, 0] - v[:, -1])[:8]
     print("construit km2", dict(zip(ani, nat, strict=True)), "% țară", round(nat[0] / total.sum() * 100, 2), round(nat[-1] / total.sum() * 100, 2), "suprafața țării", round(total.sum()), kb, "KB")
@@ -80,14 +92,17 @@ def construit():
 def padure():
     cel, pu, _total, tr = histograme(ROOT / "data/raw/hansen/lossyear.tif", ROOT / "data/raw/hansen/treecover2000.tif")
     ani, kb = list(range(2007, 2026)), 0
-    ROSU = [(0, (190, 110, 60, 0)), (1.5, (214, 150, 96, 90)), (6, (196, 104, 52, 200)), (20, (148, 52, 28, 245)), (60, (84, 20, 16, 255))]
+    # Transparență liniară: cantitatea de culoare este exact proporțională cu suprafața. Fără amplificare, altfel tăierile răzlețe par pădure dispărută.
+    VERDE, ROSU = [(0, (150, 180, 144, 0)), (100, (150, 180, 144, 255))], [(0, (158, 48, 20, 0)), (100, (158, 48, 20, 255))]
+    fond, _ = to_mercator(cel.sum(-1) / F**2 * 100, tr, 1400)  # pădurea din 2000, sub pierderi
+    kb += webp(ramp(fond, VERDE), WEB / "padure/fond.webp", 72, 75) // 1024
     for a in ani:
-        img, colturi = to_mercator(cel[..., 7 : a - 1999].sum(-1) / F**2 * 100, tr, 1000)
-        kb += webp(ramp(img, ROSU), WEB / f"padure/{a}.webp", 72) // 1024
+        img, colturi = to_mercator(cel[..., 7 : a - 1999].sum(-1) / F**2 * 100, tr, 1400)
+        kb += webp(ramp(img, ROSU), WEB / f"padure/{a}.webp", 72, 75) // 1024
     v = np.stack([pu[:, 7 : a - 1999].sum(1) * 100 for a in ani], 1).round(0)
     an_cu_an = [round(float(pu[:, a - 2000].sum()), 1) for a in range(2001, 2026)]
     baza = float(pu.sum())
-    scrie("padure", ani, v, [round(float(x) / 100) for x in v.sum(0)], colturi, anual={"ani": list(range(2001, 2026)), "v": an_cu_an}, baza=round(baza),
+    scrie("padure", ani, v, [round(float(x) / 100) for x in v.sum(0)], colturi, fond=True, anual={"ani": list(range(2001, 2026)), "v": an_cu_an}, baza=round(baza),
           serii=[{"nume": "Pierdere anuală", "ani": list(range(2001, 2026)), "v": an_cu_an}])
     jud = pd_sum(uat.judet, v[:, -1], pu.sum(1) * 100)
     print("pădure în 2000 (>=30%) km2", round(baza), "| pierdere 2007-2025 km2", round(v[:, -1].sum() / 100), f"= {v[:, -1].sum() / 100 / baza:.1%}", kb, "KB")

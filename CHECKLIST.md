@@ -21,22 +21,27 @@ Bifăm un pas doar după ce a fost verificat. Detalii în [docs/PLAN.md](docs/PL
 - [x] Clienți reutilizabili pentru Eurostat și INS TEMPO
 
 ## 2. Pilotul
-- [x] Date: populația pe UAT (1)
+- [x] Date: populația pe UAT (2)
 - [x] Comutator între populația după domiciliu și cea rezidentă
 - [x] Date: lumina nopții (9), după comparația celor două surse
+- [x] Lumina nopții: imaginile vechi aliniate, centrele saturate și zonele neschimbate marcate, scăderile false eliminate
+- [ ] „Schimbarea” la lumina nopții: ascunsă temporar, de regîndit pentru publicul larg (`SCHIMBAREA_LUMINII` din `web/src/indicatori.ts`)
 - [x] Date: autostrăzi și drumuri expres (12), cu data deschiderii pe tronson
 - [x] Stil OpenFreeMap recolorat
 - [x] Hartă, selector de an, legendă, grafic Plotly
-- [x] Comparația „atunci / acum”
+- [x] Comparația „atunci / acum”, cu ani la alegere și lupă pe desktop
+- [x] Populația: rezidenta implicită, totul de la INS, poligoane în loc de cercuri
+- [x] Salariații, locuințele, turismul și cercetarea: poligoane în loc de cercuri
+- [x] Întoarcerea din metodologie la aceeași hartă, cu același zoom și aceeași stare
 - [x] Verificat pe telefon și pe desktop
 - [ ] **Designul aprobat de Vasile**
 
 ## 3. Restul indicatorilor
 Fiecare se bifează după: date descărcate, validate, licență notată, hartă, grafic, text.
 
-- [x] 2. Îmbătrînirea
-- [x] 3. Românii din Europa
-- [x] 4. Speranța de viață
+- [x] 1. Speranța de viață
+- [x] 3. Îmbătrînirea
+- [x] 4. Românii din Europa
 - [x] 5. PIB pe locuitor față de UE
 - [x] 6. Salariații
 - [x] 7. Fondurile europene
@@ -48,11 +53,11 @@ Fiecare se bifează după: date descărcate, validate, licență notată, hartă
 - [x] 15. Zborurile
 - [x] 16. Cercetarea europeană
 - [x] 17. Eolian și solar
-- [x] 18. Pierderea acoperirii arboricole
-- [x] 19. Natura 2000
+- [x] 18. Forestier (pierderea acoperirii arboricole)
+- [x] 19. Arii protejate (înainte de aderare și Natura 2000)
 - [x] 20. Temperatura, din gridurile Meteo România
 
-- [ ] De urmărit: fondurile UE după 2022 și suprafețele construite după 2021, cînd apar date noi
+- [ ] De urmărit: fondurile UE pe regiuni după 2022; seria Copernicus armonizată 2006–2024 pentru suprafețele construite, cînd revine serverul EEA
 
 ## 4. Aplicația completă
 - [x] Deschiderea animată a luminilor și navigația cu 20 de puncte
@@ -60,13 +65,14 @@ Fiecare se bifează după: date descărcate, validate, licență notată, hartă
 - [x] Căutarea localității și fișa Δ20
 - [x] Linkuri directe către indicator, an și localitate
 - [x] Imagine și etichete pentru rețelele sociale
-- [x] Pornirea cu prima hartă, Populația
+- [x] Pornirea cu prima hartă, Speranța de viață
+- [x] Butoane de zoom și de revenire la toată harta, pe ecrane mari
 - [x] Tehnologiile și licențele lor, în pagina de metodologie
 - [x] Google Analytics, cu ID-ul geo-spatial.org; vizitele de pe localhost nu se măsoară
 - [ ] Vizitele reale, văzute în Google Analytics după lansare
 - [x] Pagina de metodologie, surse și licențe
 - [x] Condițiile INS: Licența pentru o Guvernare Deschisă
-- [x] Condițiile pentru Natura 2000: limitele fac parte din acte normative, deci sînt libere
+- [x] Condițiile pentru ariile protejate și Natura 2000: limitele fac parte din acte normative, deci sînt libere
 - [x] Limitele GISCO înlocuite cu cele de la geo-spatial.org (date ANCPI, geometrie simplificată)
 - [ ] Accesibilitate: tastatură, contrast, daltonism, mișcare redusă
 - [x] Pe telefon, în portret, țara se vede întreagă între legendă și panoul cu anii
@@ -79,7 +85,10 @@ Fiecare se bifează după: date descărcate, validate, licență notată, hartă
 - [x] `docker compose up` pornește aplicația local
 - [x] Healthcheck, `version.json`, cereri parțiale pentru PMTiles
 - [x] Test de pornire (`deploy/verifica.py`), refolosibil în CI
-- [x] Politică de securitate a conținutului: sînt permise doar OpenFreeMap și Google Analytics
+- [x] Politică de securitate a conținutului: sînt permise doar OpenFreeMap, Google Analytics și Web3Forms
+- [x] Fereastră de contact cu formular; globul geo-spatial.org în antet; indicator de încărcare
+- [x] Un mesaj de probă trimis prin formular, acceptat de Web3Forms
+- [x] Mesajul de probă, găsit în căsuța de e-mail
 
 ## 6. GitHub și CI
 - [x] Workflow-urile scrise și probate local, inclusiv imaginea x86 (`.github/workflows/`)
@@ -89,9 +98,9 @@ Fiecare se bifează după: date descărcate, validate, licență notată, hartă
 - [x] Primul commit, local
 - [x] Licențele bibliotecilor, publicate cu site-ul
 - [x] Repository creat și cod urcat: [geospatialorg/romania20](https://github.com/geospatialorg/romania20)
-- [ ] CI la fiecare PR: lint, tipuri, teste, validarea datelor, build, test de pornire (scris; se bifează după prima rulare în GitHub)
+- [x] CI la fiecare PR: lint, tipuri, teste, validarea datelor, build, test de pornire
 - [ ] Ramura `main` protejată
-- [ ] Imaginea publicată în GHCR, etichetată cu codul commitului
+- [x] Imaginea publicată în GHCR, etichetată cu codul commitului
 - [ ] Mediul `production` cu aprobare manuală
 
 ## 7. Serverul

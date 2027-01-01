@@ -115,6 +115,38 @@ def zboruri():
     print("  aeroporturi RO:", {a: sorted(ok[(ok.an == a) & (ok.v >= 1000)].de.unique()) for a in (2006, 2024)})
 
 
+# fondurile din seria Comisiei; lipsesc cele pentru afaceri interne (AMIF, BMVI, ISF)
+FONDURI = {"ERDF", "CF", "ESF", "ESF+", "YEI", "EAFRD", "EMFF", "EMFAF", "FEAD", "JTF"}
+
+
+def coeziune(tabel, **q):
+    q = urllib.parse.urlencode({f"${k}": v for k, v in q.items()} | {"$limit": 50000})
+    r = json.loads(descarca(f"https://cohesiondata.ec.europa.eu/resource/{tabel}.json?{q}"))
+    assert 0 < len(r) < 50000, tabel
+    return pd.DataFrame(r)
+
+
+def plati(vechi):
+    """Plățile Comisiei către România, pe anul plății, mil. EUR. Pînă la perioada 2007-2013 din seria istorică, apoi din tabelele la zi."""
+    parti = {"pînă în 2013": vechi[vechi.programming_period < "2014"].groupby("an").p.sum() / 1e6}
+    for nume, tabel in (("2014-2020", "gayr-92qh"), ("2021-2027", "pbbz-hmfu")):
+        d = coeziune(tabel, where="ms='RO'")
+        d = d[d.fund.isin(FONDURI)]  # „YEI” include deja cele două componente ale lui, listate separat
+        d["an"], d["v"] = d.year.astype(int), pd.to_numeric(d.total_net_payments) / 1e6
+        d["category_of_region"] = d.category_of_region.fillna("")
+        cheie = ["cci", "fund", "category_of_region"]
+        assert not d.duplicated([*cheie, "an"]).any()
+        d = d.sort_values("an")
+        d["v"] -= d.groupby(cheie).v.shift(fill_value=0)  # valorile sînt cumulate
+        parti[nume] = d.groupby("an").v.sum()
+    t = pd.DataFrame(parti).fillna(0)
+    # controlul: totalul Comisiei pe stat, perioada 2014-2020, publicat separat
+    ms = sum(float(coeziune(x, where="ms='RO'").total_net_payments.iloc[0]) for x in ("55gy-3b6m", "tnae-8h64")) / 1e6
+    assert abs(t["2014-2020"].sum() - ms) < 1, (t["2014-2020"].sum(), ms)
+    print("plăți pe perioade, mil. EUR", t.sum().round().to_dict())
+    return t.sum(axis=1)
+
+
 def fonduri():
     q = urllib.parse.urlencode({"$select": "nuts2_id,year,fund,programming_period,modelled_annual_eu_payments,eu_payment_annual", "$where": "country='RO'", "$limit": 5000})
     d = pd.DataFrame(json.loads(descarca("https://cohesiondata.ec.europa.eu/resource/tc55-7ysv.json?" + q)))
@@ -126,8 +158,10 @@ def fonduri():
     pop = eurostat("demo_r_pjanaggr3?sex=T&age=TOTAL&" + "&".join(f"geo={g}" for g in REG), "geo").pivot(index="geo", columns="an", values="v")
     t = d.pivot_table(index="nuts2_id", columns="an", values="m", aggfunc="sum").loc[list(REG)]
     loc = t.cumsum(axis=1).div(pop.loc[list(REG), 2012:2022].mean(axis=1), axis=0)
+    pl = plati(d)
+    assert list(pl.index) == list(range(2007, pl.index[-1] + 1))
     scrie("fonduri", {"nivel": "regiune", "ani": [int(x) for x in t.columns], "id": list(t.index), "v": matrice(loc, 0),
-                      "national": lista(t.sum() / 1e9, 3), "total": round(float(t.values.sum() / 1e9), 1)})
+                      "national": lista(pl / 1e3, 3), "total": round(float(pl.sum() / 1e3), 1)})
     print("  euro/locuitor 2007-2022", loc.iloc[:, -1].round(0).to_dict(), "total mld", round(t.values.sum() / 1e9, 1), "plătit", round(d.p.sum() / 1e9, 1))
 
 

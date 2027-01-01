@@ -18,7 +18,7 @@ CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacO
 PRAGURI, CULORI = [-30, -15, -5, 5, 15, 50], ["#24407A", "#5575B4", "#A3B4D3", "#E6E2D8", "#E8CE8E", "#CC9C36", "#8A5F0E"]  # ca în indicatori.ts
 LAT, SUS, STINGA = 760, 46, 416  # locul hărții în imagine, în pixeli
 
-d = json.loads((ROOT / "web/public/data/populatie.json").read_text())
+d = json.loads((ROOT / "web/public/data/populatie-domiciliu.json").read_text())
 dif = {i: (v[-1] / v[0] - 1) * 100 for i, v in zip(d["id"], d["v"])}
 g, jud = (gpd.read_file(ROOT / f"data/raw/limite/{n}.geojson").to_crs(3844) for n in ("uat", "judete"))
 x0, y0, x1, y1 = g.total_bounds

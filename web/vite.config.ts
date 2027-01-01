@@ -1,9 +1,17 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import { cuprins, fise, licente, tehnologii, texteLicente } from './src/metoda.ts';
 
 const cale = (p: string) => new URL(p, import.meta.url).pathname;
 const ani = (id: string): number[] => { const f = cale(`./public/data/${id}.json`); if (!existsSync(f)) throw new Error(`Lipsește ${f}`); return JSON.parse(readFileSync(f, 'utf8')).ani; };
+
+/** Amprenta tuturor fișierelor din `data/`: se schimbă numai cînd se schimbă datele. */
+const versiuneDate = () => {
+  const h = createHash('sha256'), d = cale('./public/data/');
+  for (const f of (readdirSync(d, { recursive: true }) as string[]).sort()) if (statSync(d + f).isFile()) h.update(f).update(readFileSync(d + f));
+  return h.digest('hex').slice(0, 10);
+};
 
 /** Pagina de metodologie se scrie la build din aceleași definiții ca harta, deci merge și fără JavaScript. */
 const metodologie: Plugin = { name: 'metodologie', transformIndexHtml: { order: 'pre', handler(html, ctx) {
@@ -52,5 +60,5 @@ const antet: Plugin = { name: 'antet', configResolved(c) {
   ].map((t) => ({ ...t, injectTo: 'head' as const }));
 } };
 
-export default defineConfig({ base: './', plugins: [metodologie, antet], worker: { format: 'es' }, optimizeDeps: { exclude: ['maplibre-gl'] },
+export default defineConfig({ base: './', define: { __DATE_V__: JSON.stringify(versiuneDate()) }, plugins: [metodologie, antet], worker: { format: 'es' }, optimizeDeps: { exclude: ['maplibre-gl'] },
   build: { target: 'es2022', chunkSizeWarningLimit: 1500, rolldownOptions: { input: { harta: cale('./index.html'), metodologie: cale('./metodologie.html') } } } });

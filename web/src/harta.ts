@@ -3,10 +3,10 @@ import type { Map as Harta, StyleSpecification, ExpressionSpecification } from '
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { Protocol } from 'pmtiles';
 import type { Date20, Indicator, Mod } from './indicatori';
+import { fisier } from './fisier';
 
 maplibregl.setWorkerUrl(workerUrl);
 maplibregl.addProtocol('pmtiles', new Protocol().tile);
-const BAZA = new URL('data/', document.baseURI).href;
 export const RO: [number, number, number, number] = [20.1, 43.55, 29.85, 48.35];
 const GOL = -99999;
 const STRAT = { uat: { l: 'uat', id: 'siruta' }, judet: { l: 'judete', id: 'NUTS_ID' }, regiune: { l: 'regiuni', id: 'NUTS_ID' } } as const;
@@ -33,12 +33,12 @@ export class Vedere {
   private ind?: Indicator; private d?: Date20; private mod: Mod = 'nivel'; private noapte?: boolean;
   private raster = '';
 
-  constructor(el: string, st: StyleSpecification, loc: Loc[], jud: Record<string, [number, number]>, private margini: () => maplibregl.PaddingOptions) {
+  constructor(el: string, st: StyleSpecification, private margini: () => maplibregl.PaddingOptions) {
     this.map = new maplibregl.Map({ container: el, style: structuredClone(st), bounds: RO, fitBoundsOptions: { padding: margini() },
       minZoom: 2.2, maxZoom: 12, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false,
       maxBounds: [[-60, 5], [95, 74]] });
     this.map.touchZoomRotate.disableRotation();
-    this.gata = new Promise((ok) => this.map.once('style.load', () => { this.pregateste(loc, jud); ok(); }));
+    this.gata = new Promise((ok) => this.map.once('style.load', () => { this.pregateste(); ok(); }));
   }
 
   cadru(c?: string, durata = 1200) {
@@ -48,29 +48,22 @@ export class Vedere {
     else this.map.fitBounds(b, { padding: p, duration: durata });
   }
 
-  private pregateste(loc: Loc[], jud: Record<string, [number, number]>) {
+  private pregateste() {
     const m = this.map, sub = m.getStyle().layers.find((l) => l.type === 'symbol')?.id;
-    m.addSource('limite', { type: 'vector', url: `pmtiles://${BAZA}limite.pmtiles`, promoteId: { uat: 'siruta', judete: 'NUTS_ID', regiuni: 'NUTS_ID' }, attribution: 'Limite administrative: <a href="https://geo-spatial.org/descarcare/date/administrative-boundaries">geo-spatial.org</a>, după ANCPI' });
-    m.addSource('natura', { type: 'vector', url: `pmtiles://${BAZA}natura.pmtiles` });
-    m.addSource('tara', { type: 'geojson', data: BAZA + 'romania.geojson' });
-    m.addSource('drumuri', { type: 'geojson', data: BAZA + 'autostrazi.geojson' });
-    m.addSource('puncte', { type: 'geojson', promoteId: 's', data: { type: 'FeatureCollection', features: [...loc.map((l) => [l[0], [(l[4] + l[6]) / 2, (l[5] + l[7]) / 2]] as const), ...Object.entries(jud)].map(([s, c]) => ({
-      type: 'Feature' as const, properties: { s }, geometry: { type: 'Point' as const, coordinates: [...c] } })) } });
+    m.addSource('limite', { type: 'vector', url: `pmtiles://${fisier('limite.pmtiles')}`, promoteId: { uat: 'siruta', judete: 'NUTS_ID', regiuni: 'NUTS_ID' }, attribution: 'Limite administrative: <a href="https://geo-spatial.org/descarcare/date/administrative-boundaries">geo-spatial.org</a>, după ANCPI' });
+    m.addSource('natura', { type: 'vector', url: `pmtiles://${fisier('natura.pmtiles')}` });
+    m.addSource('tara', { type: 'geojson', data: fisier('romania.geojson') });
+    m.addSource('drumuri', { type: 'geojson', data: fisier('autostrazi.geojson') });
     m.addLayer({ id: 'masca', type: 'fill', source: 'tara', filter: ['==', ['get', 'tip'], 'masca'], paint: { 'fill-color': '#F6F3EB', 'fill-opacity': 0.72, 'fill-antialias': false } }, sub);
     for (const k of NIVELURI) {
       m.addLayer({ id: `zone-${k}`, type: 'fill', source: 'limite', 'source-layer': STRAT[k].l, layout: { visibility: 'none' }, paint: { 'fill-opacity': 0.94 } }, sub);
       m.addLayer({ id: `linii-${k}`, type: 'line', source: 'limite', 'source-layer': STRAT[k].l, layout: { visibility: 'none' },
         paint: { 'line-color': '#F6F3EB', 'line-width': k !== 'uat' ? 1.2 : ['interpolate', ['linear'], ['zoom'], 6, 0, 8, 0.5, 11, 1.2] } }, sub);
     }
-    m.addLayer({ id: 'valuri', type: 'fill', source: 'natura', 'source-layer': 'valuri', layout: { visibility: 'none' }, paint: { 'fill-opacity': 0.8, 'fill-color': ['match', ['get', 'an'], 2007, '#24407A', 2011, '#7D9AD2', '#CC9C36'] } }, sub);
+    m.addLayer({ id: 'valuri', type: 'fill', source: 'natura', 'source-layer': 'valuri', layout: { visibility: 'none' }, paint: { 'fill-opacity': 0.8, 'fill-color': ['match', ['get', 'an'], 2006, '#5F9460', 2007, '#24407A', '#8FAEE0'] } }, sub);
     m.addLayer({ id: 'situri', type: 'fill', source: 'natura', 'source-layer': 'situri', layout: { visibility: 'none' }, paint: { 'fill-opacity': 0 } }, sub);
     m.addLayer({ id: 'judete', type: 'line', source: 'limite', 'source-layer': 'judete', paint: { 'line-color': '#1C2333', 'line-opacity': 0.28, 'line-width': 0.7 } }, sub);
     m.addLayer({ id: 'contur', type: 'line', source: 'tara', filter: ['==', ['get', 'tip'], 'contur'], paint: { 'line-color': '#1C2333', 'line-opacity': 0.55, 'line-width': 1.1 } }, sub);
-    const st = (k: string): ExpressionSpecification => ['coalesce', ['feature-state', k], 0];
-    m.addLayer({ id: 'cercuri', type: 'circle', source: 'puncte', layout: { visibility: 'none' }, paint: {
-      'circle-radius': ['interpolate', ['exponential', 1.6], ['zoom'], 5, ['*', 46, st('r')], 11, ['*', 260, st('r')]],
-      'circle-color': ['case', ['>', st('t'), 0], '#CC9C36', ['<', st('t'), 0], '#3A5FB0', '#8C8A84'],
-      'circle-opacity': ['case', ['>', st('r'), 0], 0.62, 0], 'circle-stroke-width': ['case', ['>', st('r'), 0], 0.8, 0], 'circle-stroke-color': '#F6F3EB' } }, sub);
     m.addLayer({ id: 'drum-fond', type: 'line', source: 'drumuri', layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#F6F3EB', 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 5, 10, 11] } }, sub);
     m.addLayer({ id: 'drum', type: 'line', source: 'drumuri', layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#24407A', 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 2.8, 10, 7] } }, sub);
     m.addLayer({ id: 'ales', type: 'line', source: 'limite', 'source-layer': 'uat', filter: ['==', ['get', 'siruta'], -1], paint: { 'line-color': '#1C2333', 'line-width': 2.4 } }, sub);
@@ -94,7 +87,8 @@ export class Vedere {
     p('masca', 'fill-color', c.gol); p('contur', 'line-color', c.linie); p('judete', 'line-color', c.linie); p('ales', 'line-color', noapte ? '#FFFFFF' : c.linie);
   }
 
-  arata(ind: Indicator, d: Date20, mod: Mod, an: number) {
+  /** `de`: la comparație, anul mai vechi. */
+  arata(ind: Indicator, d: Date20, mod: Mod, an: number, de?: number) {
     const schimbat = this.ind !== ind || this.mod !== mod;
     this.ind = ind; this.d = d; this.mod = mod;
     const tip = ind.tip![mod]!, m = this.map;
@@ -105,15 +99,22 @@ export class Vedere {
       const larg = !!ind.cadru; viz('judete', !larg); viz('masca', !larg);
       viz('valuri', tip === 'valuri'); viz('situri', tip === 'valuri');
       this.pregatestePuncte(tip === 'puncte'); this.pregatesteArce(tip === 'arce' ? ind : undefined, d);
-      if (tip === 'cercuri') m.removeFeatureState({ source: 'puncte' }); // localitățile și județele împart sursa
-      viz('cercuri', tip === 'cercuri'); viz('drum', tip === 'linii'); viz('drum-fond', tip === 'linii');
+      viz('drum', tip === 'linii'); viz('drum-fond', tip === 'linii');
       if (tip === 'zone' || tip === 'categorii') {
+        m.removeFeatureState({ source: 'limite', sourceLayer: STRAT[d.nivel as keyof typeof STRAT].l }); // unele serii nu acoperă toate localitățile
         const s = ind.scara![mod]!, v: ExpressionSpecification = ['coalesce', ['feature-state', 'v'], GOL];
-        m.setPaintProperty(`zone-${d.nivel}`, 'fill-color', ['case', ['==', v, GOL], '#D3D0C8', ['step', v, s.culori[0], ...s.praguri.flatMap((p, i) => [p, s.culori[i + 1]])]] as never);
+        m.setPaintProperty(`zone-${d.nivel}`, 'fill-color', ['case', ['==', v, GOL], s.gol?.[0] ?? '#D3D0C8', ['step', v, s.culori[0], ...s.praguri.flatMap((p, i) => [p, s.culori[i + 1]])]] as never);
       }
-      this.pregatesteRaster(tip === 'raster' ? ind.id : '', d);
+      this.pregatesteRaster(tip === 'raster' ? ind.id : '', d, mod === 'delta' ? 'delta' : an);
     }
-    this.an(an);
+    this.an(an, de);
+  }
+
+  /** Harta are tot ce se vede acum. Imaginile celorlalți ani se pot încărca în continuare. */
+  incarcata() {
+    const { ind, d, map: m } = this; if (!ind || !d) return false;
+    if (!this.raster) return !!m.isStyleLoaded();
+    return m.getStyle().layers.every((l) => !l.id.startsWith('r-') || !m.getPaintProperty(l.id, 'raster-opacity') || m.isSourceLoaded(l.id)) && m.isSourceLoaded('limite') && m.isSourceLoaded('tara');
   }
 
   private get subEtichete() { return this.map.getStyle().layers.find((l) => l.type === 'symbol')?.id; }
@@ -121,7 +122,7 @@ export class Vedere {
   private pregatestePuncte(da: boolean) {
     const m = this.map;
     if (da && !m.getSource('energie')) {
-      m.addSource('energie', { type: 'geojson', data: BAZA + 'energie.geojson' });
+      m.addSource('energie', { type: 'geojson', data: fisier('energie.geojson') });
       m.addLayer({ id: 'energie', type: 'circle', source: 'energie', paint: {
         'circle-color': ['match', ['get', 't'], 'e', '#3A5FB0', '#CC9C36'], 'circle-opacity': ['match', ['get', 't'], 'e', 0.75, 0.7], 'circle-stroke-color': '#F6F3EB', 'circle-stroke-width': ['match', ['get', 't'], 'e', 0, 0.7],
         'circle-radius': ['interpolate', ['exponential', 1.6], ['zoom'], 5, ['match', ['get', 't'], 'e', 1.6, ['+', 1.6, ['*', 0.42, ['sqrt', ['get', 'ha']]]]], 11, ['match', ['get', 't'], 'e', 4, ['+', 4, ['*', 2, ['sqrt', ['get', 'ha']]]]]] } }, this.subEtichete);
@@ -145,22 +146,24 @@ export class Vedere {
 
   private cadre(d: Date20): (number | string)[] { return this.ind!.tip!.delta === 'raster' ? [...d.ani, 'delta'] : d.ani; }
 
-  private pregatesteRaster(id: string, d: Date20) {
+  private pregatesteRaster(id: string, d: Date20, intii: number | string) {
     const m = this.map;
     if (this.raster && this.raster !== id) for (const l of m.getStyle().layers) if (l.id.startsWith('r-')) { m.removeLayer(l.id); m.removeSource(l.id); }
-    if (id && this.raster !== id) for (const k of this.cadre(d)) {
-      m.addSource(`r-${k}`, { type: 'image', url: `${BAZA}${id}/${k}.webp`, coordinates: d.colturi as never });
+    if (id && this.raster !== id) for (const k of [...(d.fond ? ['fond'] : []), intii, ...this.cadre(d).filter((x) => x !== intii)]) { // ce se vede se cere primul
+      m.addSource(`r-${k}`, { type: 'image', url: fisier(`${id}/${k}.webp`), coordinates: d.colturi as never });
       m.addLayer({ id: `r-${k}`, type: 'raster', source: `r-${k}`, paint: { 'raster-opacity': 0, 'raster-opacity-transition': { duration: 450 }, 'raster-fade-duration': 0 } }, 'judete');
     }
     this.raster = id;
   }
 
-  an(an: number) {
+  private an(an: number, de?: number) {
     const { ind, d, map: m } = this; if (!ind || !d) return;
     const tip = ind.tip![this.mod]!;
     if (tip === 'linii') { for (const l of ['drum', 'drum-fond']) m.setFilter(l, ['<=', ['get', 'an'], an]);
-      m.setPaintProperty('drum', 'line-color', ['case', ['==', ['get', 'an'], an], '#CC9C36', ['==', ['get', 'tip'], 'expres'], '#6F8FCB', '#24407A']); return; }
-    if (tip === 'raster') { for (const k of this.cadre(d)) m.setPaintProperty(`r-${k}`, 'raster-opacity', k === (this.mod === 'delta' ? 'delta' : an) ? 1 : 0); return; }
+      m.setPaintProperty('drum', 'line-color', ['case', de === undefined ? ['==', ['get', 'an'], an] : ['>', ['get', 'an'], de], '#CC9C36', ['==', ['get', 'tip'], 'expres'], '#6F8FCB', '#24407A']); return; }
+    if (tip === 'raster') { for (const k of this.cadre(d)) m.setPaintProperty(`r-${k}`, 'raster-opacity', k === (this.mod === 'delta' ? 'delta' : an) ? 1 : 0);
+      // fondul stă sub schimbare; dacă indicatorul nu are „Schimbarea”, stă mereu
+      if (d.fond) m.setPaintProperty('r-fond', 'raster-opacity', this.mod === 'delta' || !ind.tip!.delta ? 1 : 0); return; }
     if (tip === 'puncte') return;
     if (tip === 'valuri') { for (const l of ['valuri', 'situri']) m.setFilter(l, ['<=', ['get', 'an'], an]); return; }
     const j = d.ani.indexOf(an);
@@ -172,8 +175,7 @@ export class Vedere {
     }
     d.id!.forEach((id, i) => {
       const v0 = d.v![i][0], v = d.v![i][j];
-      if (tip === 'cercuri') m.setFeatureState({ source: 'puncte', id }, { r: v ? Math.sqrt(v / ind.raza!) : 0, t: ind.cumul ? 1 : v0 && v ? v - v0 : 0 });
-      else m.setFeatureState({ source: 'limite', sourceLayer: STRAT[d.nivel as keyof typeof STRAT].l, id }, { v: valoare(ind, this.mod, v0, v) ?? GOL });
+      m.setFeatureState({ source: 'limite', sourceLayer: STRAT[d.nivel as keyof typeof STRAT].l, id }, { v: valoare(ind, this.mod, v0, v) ?? GOL });
     });
   }
 

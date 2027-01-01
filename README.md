@@ -39,7 +39,7 @@ Imaginea conține și datele din `web/public/data`, deci trebuie reconstruită d
 Ai nevoie de `uv` și `tippecanoe`. Limitele administrative se descarcă singure de la [geo-spatial.org](https://geo-spatial.org/descarcare/date/administrative-boundaries); pentru o versiune nouă, șterge întîi `data/raw/limite/geo-spatial/`.
 
 ```bash
-uv run python etl/tempo.py && uv run python etl/limite.py && uv run python etl/masca.py && uv run python etl/indicatori.py
+uv run python etl/tempo.py && uv run python etl/limite.py && uv run python etl/masca.py && uv run python etl/indicatori.py && uv run python etl/migratie.py
 ```
 
 ```bash
@@ -54,7 +54,7 @@ uv run python etl/temperatura.py && uv run python etl/temperatura_harta.py
 uv run python etl/autostrazi_fetch.py && uv run python etl/autostrazi.py
 ```
 
-Pentru restul indicatorilor, descarcă întîi: `60N_20E.tif` ([GISA-new](https://zenodo.org/records/14848113)) în `data/raw/gisa/`; `lossyear.tif` și `treecover2000.tif`, pătratul 50N 020E ([Hansen](https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html)), în `data/raw/hansen/`; `fp7.zip`, `h2020.zip` și `HORIZON.zip` (CORDIS) în `data/raw/cordis/`; `Limite_N2k.zip` ([Ministerul Mediului](https://mmediu.ro/portal-gis/date-spatiale/arii-naturale-protejate-de-interes-national-si-international/)) în `data/raw/natura/`.
+Pentru restul indicatorilor, descarcă întîi: `60N_20E.tif` ([GISA-new](https://zenodo.org/records/14848113)) în `data/raw/gisa/`; `lossyear.tif` și `treecover2000.tif`, pătratul 50N 020E ([Hansen](https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html)), în `data/raw/hansen/`; `fp7.zip`, `h2020.zip` și `HORIZON.zip` (CORDIS) în `data/raw/cordis/`; `Limite_N2k.zip` ([Ministerul Mediului](https://mmediu.ro/portal-gis/date-spatiale/arii-naturale-protejate-de-interes-national-si-international/)) în `data/raw/natura/` și, de pe aceeași pagină, `Limite_arii_naturale_protejate.zip` în `data/raw/arii/`.
 
 ```bash
 uv run python etl/europa.py && uv run python etl/energie.py && uv run python etl/cercetare.py && uv run python etl/natura.py && uv run python etl/acoperire.py

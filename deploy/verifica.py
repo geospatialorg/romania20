@@ -31,8 +31,10 @@ def ok(nume, conditie, detaliu=""):
 s, h, pagina = cere("/")
 pagina = pagina.decode()
 ok("pagina principală", s == 200 and "Δ20" in pagina, s)
+ok("harta de comparație pornește ascunsă", re.search(r'id="harta-b"[^>]*\shidden', pagina))  # altfel acoperă jumătate din hartă
 for a in ("Content-Security-Policy", "X-Content-Type-Options", "Referrer-Policy", "Permissions-Policy"):
     ok(f"antet {a}", a in h)
+ok("formularul de contact, permis de politica de securitate", "https://api.web3forms.com/submit" in pagina and "https://api.web3forms.com" in h["Content-Security-Policy"])
 ok("serverul nu își spune versiunea", not re.search(r"\d", h.get("Server", "")), h.get("Server"))
 ok("pagina se reverifică mereu", h["Cache-Control"] == "no-cache", h["Cache-Control"])
 s, h, m = cere("/metodologie.html")
@@ -56,10 +58,13 @@ for r in resurse:
     s, h, _ = cere("/" + r, Accept_Encoding="gzip")
     ok(r, s == 200 and "immutable" in h["Cache-Control"] and h.get("Content-Encoding") == "gzip", (s, dict(h)))
 
-s, h, c = cere("/data/populatie.json", Accept_Encoding="gzip")
+cod = next(r for r in resurse if re.search(r"/harta-.*\.js$", r))
+ok("datele au versiune în adresă", re.search(rb"\?v=[0-9a-f]{10}\b", cere("/" + cod)[2]), cod)
+
+s, h, c = cere("/data/populatie-domiciliu.json", Accept_Encoding="gzip")
 ok("date comprimate", h.get("Content-Encoding") == "gzip" and len(json.loads(gzip.decompress(c))["id"]) == 3181)
 ok("tipul datelor", h["Content-Type"].startswith("application/json") and "3600" in h["Cache-Control"], dict(h))
-s, h2, _ = cere("/data/populatie.json", If_None_Match=h["ETag"], Accept_Encoding="gzip")
+s, h2, _ = cere("/data/populatie-domiciliu.json", If_None_Match=h["ETag"], Accept_Encoding="gzip")
 ok("nemodificat → 304", s == 304, s)
 s, h, _ = cere("/data/autostrazi.geojson")
 ok("tipul GeoJSON", h["Content-Type"].startswith("application/geo+json"), h["Content-Type"])

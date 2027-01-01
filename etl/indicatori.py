@@ -82,30 +82,26 @@ def main():
     dom = ages["Total"]
     assert 21e6 < dom[2026].sum() < 23e6
     jud = gpd.read_file(RAW / "limite/judete.geojson").set_index("NUTS_ID")
-    centre = jud.geometry.representative_point()
-    (WEB / "judete_puncte.json").write_text(json.dumps({k: [round(p.x, 4), round(p.y, 4)] for k, p in centre.items()}, separators=(",", ":")))
     jud = jud.nume
     key = {plain(v): k for k, v in jud.items()}
     ro = sorted(jud.index)
 
-    # Rezidenții pe județe încep în 2012: în 2006-2011 Eurostat a recalculat doar totalul național,
-    # iar suma județelor îl depășește cu 2-6%. Eurostat pînă la ultimul an publicat, apoi INS POP105A.
-    pop = eurostat("demo_r_pjanaggr3?sex=T&age=TOTAL")
+    # Populația rezidentă, doar din INS POP105A. INS o publică pe județe abia din 2012 (nota tabelului);
+    # totalul pe țară există din 2003.
     ins = tempo("POP105A")
-    ins["nuts"] = ins[next(x for x in ins.columns if x.startswith("Macroregiuni"))].map(plain).map(key)
-    ins = ins.dropna(subset=["nuts"]).pivot_table(index="nuts", columns="an", values="val")
-    rez = pop.loc[ro, 2012:].dropna(axis=1).copy()
-    comuni = rez.columns.intersection(ins.columns)
-    assert (rez[comuni] / ins[comuni] - 1).abs().max().max() < 0.01
-    for y in ins.columns[ins.columns > rez.columns.max()]:
-        rez[y] = ins[y]
-    assert rez.shape[0] == 42 and rez.notna().all().all()
-    res = pop.loc["RO"].loc[START:].dropna()
-    assert (rez[comuni].sum() == res[comuni]).all()
-    res = pd.concat([res, rez.sum().loc[res.index.max() + 1:]])
+    ins["loc"] = ins[next(c for c in ins.columns if c.startswith("Macroregiuni"))].map(plain)
+    res = ins[ins["loc"] == plain("TOTAL")].set_index("an")["val"]
+    rez = ins.assign(nuts=ins["loc"].map(key)).dropna(subset=["nuts"]).pivot_table(index="nuts", columns="an", values="val")
+    assert rez.shape[0] == 42 and rez.notna().all().all() and rez.columns[0] == 2012
+    assert list(res.index) == list(range(START, rez.columns[-1] + 1)) and (rez.sum() == res[rez.columns]).all()
+    # Eurostat rămîne necesar doar la PIB, pentru populația din 2006-2011
+    pop = eurostat("demo_r_pjanaggr3?sex=T&age=TOTAL")
     serii = {"domiciliu": {"ani": list(map(int, dom.columns)), "v": [int(x) for x in dom.sum()]}}
-    save("populatie", pair(dom), 0, "uat", res, serii)
-    save("populatie-rezidenta", rez, 0, "judet", res, serii)
+    # Domicilii stabilite din străinătate, 2006-2025: doar unde ating 5% din populația de azi. Apar în fișa localității.
+    veniti = pair(tempo("POP310E").fillna(0)).loc[:, :2025].sum(axis=1)
+    mult = veniti[veniti >= 0.05 * pair(dom).iloc[:, -1]]
+    save("populatie-domiciliu", pair(dom), 0, "uat", res, serii | {"veniti": {str(k): int(v) for k, v in mult.items()}})
+    save("populatie", rez, 0, "judet", res, serii)
 
     young = sum(ages[k] for k in ("0- 4 ani", "5- 9 ani", "10-14 ani"))
     old = sum(ages[k] for k in ("65-69 ani", "70-74 ani", "75-79 ani", "80-84 ani", "85 ani si peste"))

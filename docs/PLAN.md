@@ -23,29 +23,29 @@ Reguli editoriale:
 | # | Indicator | Nivel | Perioadă | Sursă | Pe hartă | Stare |
 |---|---|---|---|---|---|---|
 | | **Oameni** | | | | | |
-| 1 | Populația | UAT | 1992–2026 | INS POP107D | coropletă Δ% | **pe hartă** |
-| 2 | Îmbătrînirea (65+ la 100 de tineri) | UAT | 1992–2026 | INS POP107D | coropletă | **pe hartă** |
-| 3 | Românii din Europa | țară | 2006–2025 | Eurostat migr_pop1ctz | arce și cercuri; gri unde datele sînt vechi | **pe hartă** |
-| 4 | Speranța de viață | județ | 1990–2025 | INS POP217A | coropletă | **pe hartă** |
+| 1 | Speranța de viață | județ | 1990–2025 | INS POP217A | coropletă | **pe hartă** |
+| 2 | Populația | județ (rezidentă); UAT (după domiciliu) | 2012–2026; 2006–2026 | INS POP105A, POP107D | coropletă, Δ% | **pe hartă** |
+| 3 | Îmbătrînirea (65+ la 100 de tineri) | UAT | 1992–2026 | INS POP107D | coropletă | **pe hartă** |
+| 4 | Românii din Europa | țară | 2006–2025 | Eurostat migr_pop1ctz | arce și cercuri; gri unde datele sînt vechi | **pe hartă** |
 | | **Economie** | | | | | |
 | 5 | PIB pe locuitor față de media UE | județ | 2000–2024 | Eurostat nama_10r_3gdp | coropletă divergentă, prag 100 | **pe hartă** |
-| 6 | Salariații | UAT | 1990–2025 | INS FOM104D | cercuri proporționale | **pe hartă** |
-| 7 | Fondurile europene | regiune | 2007–2022 | Comisia Europeană, plăți istorice regionalizate și modelate (tc55-7ysv) | coropletă cumulată, euro/locuitor | **pe hartă** |
-| 8 | Turismul | UAT | 2001–2025 | INS TUR104E | cercuri proporționale | **pe hartă** |
+| 6 | Salariații | UAT | 1990–2025 | INS FOM104D | coropletă, Δ% | **pe hartă** |
+| 7 | Fondurile europene | regiune; național pe grafic | 2007–2022; 2007–2026 | Comisia Europeană, plăți regionalizate (tc55-7ysv) și plăți la zi (gayr-92qh, pbbz-hmfu) | coropletă cumulată, euro/locuitor | **pe hartă** |
+| 8 | Turismul | UAT | 2001–2025 | INS TUR104E | coropletă | **pe hartă** |
 | | **Teritoriu construit** | | | | | |
-| 9 | **Lumina nopții** | raster ~1 km | 2006–2025 | Harmonized Nighttime Lights, Zenodo, CC BY 4.0 | animație anuală, comparație, schimbare | **pe hartă** |
+| 9 | **Lumina nopții** | raster ~1 km | 2006–2025 | Harmonized Nighttime Lights, Zenodo, CC BY 4.0 | animație anuală, comparație (schimbarea e ascunsă temporar) | **pe hartă** |
 | 10 | Suprafețele construite | raster ~500 m și UAT (sursa: 30 m) | 2006–2021 | GISA-new, Zenodo, CC BY 4.0 | raster pe ani și schimbare | **pe hartă** |
-| 11 | Locuințele | UAT | 1990–2025 | INS LOC101B | coropletă Δ% | **pe hartă** |
+| 11 | Locuințele | UAT | 1990–2025 | INS LOC101B | coropletă, Δ% | **pe hartă** |
 | 12 | Autostrăzi și drumuri expres | tronson | 2006–2026 | OpenStreetMap, `start_date` | linii care apar an de an | **pe hartă** |
 | | **Servicii și conexiuni** | | | | | |
 | 13 | Apa și canalizarea | UAT | 1990–2025 | INS GOS106B, GOS110A | categorii: fără rețea, doar apă, ambele | **pe hartă** |
 | 14 | Internetul în gospodării | regiune | 2008–2026, fără 2009 | Eurostat isoc_r_iacc_h | coropletă + grafic | **pe hartă** |
 | 15 | Zborurile spre lume | aeroport–aeroport | 2006–2024 | Eurostat avia_par_ro | arce | **pe hartă** |
-| 16 | Cercetarea europeană (FP7, H2020, Horizon Europe) | UAT | 2007–2026 | CORDIS | cercuri cumulate | **pe hartă** |
+| 16 | Cercetarea europeană (FP7, H2020, Horizon Europe) | UAT | 2007–2026 | CORDIS | coropletă, sume cumulate | **pe hartă** |
 | | **Mediu și energie** | | | | | |
 | 17 | Eolian și solar | turbină / parc | harta: azi; graficul: 2006–2024 | OpenStreetMap; Eurostat nrg_inf_epc | puncte, fără ani | **pe hartă** |
-| 18 | Pierderea acoperirii arboricole | raster ~500 m și UAT (sursa: 30 m) | 2007–2025 | Hansen GFC v1.13, CC BY 4.0 | raster cumulat | **pe hartă** |
-| 19 | Natura 2000 | sit | 2007, 2011, 2016 | Ministerul Mediului | poligoane după valul de desemnare | **pe hartă** |
+| 18 | Forestier (pierderea acoperirii arboricole) | raster ~500 m și UAT (sursa: 30 m) | 2007–2025 | Hansen GFC v1.13, CC BY 4.0 | raster cumulat | **pe hartă** |
+| 19 | Arii protejate | arie sau sit | 2006, 2007, 2011, 2016 | Ministerul Mediului | poligoane: înainte de aderare, apoi valurile Natura 2000 | **pe hartă** |
 | 20 | Temperatura | raster ~4 km (sursa: 1 km) | 1961–2025 | Meteo România, griduri zilnice GeoZarr, CC BY 4.0 | diferența 2006–2025 minus 1986–2005; anomalii anuale | **pe hartă** |
 
 ### Cifre deja extrase
@@ -53,7 +53,7 @@ Reguli editoriale:
 | | În jurul aderării | Cel mai recent |
 |---|---|---|
 | PIB/locuitor, % din media UE (PPS) | 39 (2006) | 77 (2024) |
-| Populația rezidentă | 21,26 mil. (2006) | 19,04 mil. (2025) |
+| Populația rezidentă | 21,26 mil. (2006) | 19,04 mil. (2026) |
 | Autostrăzi, km (Eurostat) | 228 (2006) | 1.268 (2025) |
 | Gospodării cu internet | 14% (2006) | 94% (2026) |
 | Speranța de viață, ani | 72,5 (2006) | 76,5 (2024) |
@@ -64,17 +64,18 @@ Reguli editoriale:
 
 - **PIB:** Eurostat nu publică PIB-ul pe locuitor pe județe pentru 2002–2011. L-am recalculat din PIB total în PPS și populație. În anii publicați 2012–2024, eroarea medie este de 0,27 puncte, iar cea maximă de 0,9. Marcăm anii ca „reconstruiți”.
 - **Populația pe UAT** este după domiciliu, deci include mulți români plecați. Harta va subestima depopularea. Adăugăm populația rezidentă pe județe și, ideal, recensămintele.
-- **Lumina nopții:** am comparat două serii. Cea de pe Figshare scade cu 48% între 2012 și 2014, la schimbarea senzorului, și nu are licență. Cea de pe Zenodo scade cu 3%, ajunge în 2025 și este CC BY 4.0, deci am ales-o. Salturile anuale rămîn nesigure; comparăm medii pe trei ani și ignorăm schimbările sub pragul de zgomot.
+- **Lumina nopții:** am comparat două serii. Cea de pe Figshare scade cu 48% între 2012 și 2014, la schimbarea senzorului, și nu are licență. Cea de pe Zenodo scade cu 3%, ajunge în 2025 și este CC BY 4.0, deci am ales-o. Salturile anuale rămîn nesigure; comparăm medii pe trei ani și ignorăm schimbările sub pragul de zgomot. Imaginile satelitului vechi (pînă în 2013) sînt mutate cu pînă la ~2 km ca să se suprapună peste cele noi; centrele saturate apar cu roșiatic, locurile luminoase fără schimbare clară cu galben-nisip, iar scăderile se arată doar cît le confirmă satelitul nou.
 - **Românii din Europa:** numărul de țări raportoare variază (16 în 2006, 28 în 2018, 24 în 2025). Lipsa datelor nu trebuie să apară ca zero.
-- **Pădurea:** Hansen măsoară pierderea coronamentului, inclusiv tăieri urmate de regenerare. Titlul nu va fi „defrișări”.
+- **Pădurea:** Hansen măsoară pierderea coronamentului, inclusiv tăieri urmate de regenerare. Titlul nu va fi „defrișări”. Culoarea e proporțională cu suprafața pierdută, peste pădurea din 2000; prima variantă o amplifica și făcea Suceava să pară fără pădure. Pierderile au fost comparate cu EFDA v3.0: 81–87% confirmate în Suceava, Harghita și lunca Dunării.
 - **Temperatura:** doi ani izolați arată vremea, nu clima. Comparăm 20 de ani cu 20 de ani: +1,29 °C. Anul 2026 intră după ce se completează gridul (ultima zi disponibilă: 17 decembrie).
 - **Apa și canalizarea:** seriile măsoară kilometri de rețea, nu locuitori racordați.
 - **Autostrăzile:** folosim data deschiderii din OSM. Totalul rămîne la cel mult 35 km de Eurostat în anii comparați. Drajna–Fetești e mutată în 2007, cînd s-a deschis complet. Total 2026: 1.599 km, față de 1.596 km în presă.
-- **Populația are două măsuri:** după domiciliu (INS POP107D, pe localități, 2006–2026) și rezidentă (Eurostat și INS POP105A, pe județe, 2012–2026). Nu pornim rezidenții pe județe din 2006: pînă în 2011 Eurostat a recalculat doar totalul național, iar suma județelor îl depășește cu 2–6%.
+- **Populația are două măsuri, ambele de la INS:** rezidentă (POP105A, pe județe, 2012–2026), afișată implicit, și după domiciliu (POP107D, pe localități, 2006–2026). INS publică rezidenții pe județe abia din 2012; totalul pe țară există din 2003 și apare pe grafic din 2006. Toate hărțile pe localități, județe și regiuni folosesc poligoane, nu cercuri.
 - **PIB pe județe, 2006–2011:** recalculat cu populația județelor adusă proporțional la totalul național revizuit. Media ponderată a județelor diferă de cifra națională cu cel mult 0,4 puncte. După corecție, populația mai sare între 2011 și 2012 cu peste 5% în 11 județe (Ilfov +26%, Neamț −12%), deci acolo valorile vechi sînt orientative.
-- **Fondurile europene:** anul și regiunea sînt estimate de Comisie; nu avem date publice complete pe localități pentru toate perioadele. Nu includ plățile directe către fermieri și PNRR. Total 2007–2022: 48,4 miliarde de euro.
-- **Suprafețele construite:** serverul EEA a refuzat accesul, așa că am folosit GISA-new. Metoda doar adaugă teren construit și se oprește în 2021.
+- **Fondurile europene:** graficul și totalul (76 de miliarde de euro) folosesc plățile Comisiei, 2007–2026. Harta rămîne pe seria regionalizată, care se oprește în 2022: după acel an, doar programele regionale se pot atribui direct unei regiuni. Nu includ plățile directe către fermieri și PNRR.
+- **Suprafețele construite:** harta rămîne pe GISA-new (decizia lui Vasile), dar panoul arată și Eurostat sdg_11_32: +24% față de +6% în 2006–2021. Titlul nu mai dă o cifră. De reluat cînd revine serverul EEA: seria Copernicus armonizată 2006–2024, la 100 m. GISA și Copernicus nu se lipesc, fiindcă diferă cu circa 2.500 km² în același an. „An cu an” e proporțional cu suprafața, iar „Schimbarea” e amplificată de 3 ori, declarat.
 - **Eolian și solar:** Global Energy Monitor avea date greșite pentru România (de exemplu, 1.243 MW la Fălciu), deci am renunțat la el. Anul pornirii lipsește la cele mai multe parcuri din OSM, de aceea harta nu are ani. În Eurostat, `nrg_inf_epcrw` are zerouri false; folosim `nrg_inf_epc`.
+- **Ariile protejate:** harta nu pornește de la zero, fiindcă România proteja 7,1% din uscat înainte de aderare. Baza adună ariile naționale cu act dinainte de 2007 și Rezervația Biosferei Delta Dunării. Anul e cel din actul înscris de Minister. La Parcul Natural Defileul Mureșului Superior, actul e hotărîrea județeană din 1993, deși parcul a fost declarat în 2007; diferența e de cel mult 0,04 puncte procentuale.
 - **Natura 2000:** siturile redesemnate după 2022 nu mai poartă actul inițial. Deducem valul din număr: pînă la 273 în 2007, 274–408 în 2011, de la 409 în 2016. În intervalul din mijloc, 84% dintre siturile care și-au păstrat actul confirmă 2011.
 - **Zborurile:** Eurostat publică doar rutele principale ale aeroporturilor mai mari. Codurile de centre de control au fost legate manual de aeroporturi; rămîn nelocalizați 0,8% din pasageri.
 - **Cercetarea:** am localizat organizațiile după oraș, apoi după coordonate. Rămîn în afara hărții 2,1 milioane de euro din 856.
@@ -87,7 +88,7 @@ Pagina publică `web/metodologie.html` listează toate condițiile, verificate l
 
 - **Limitele administrative** vin de la [geo-spatial.org](https://geo-spatial.org/descarcare/date/administrative-boundaries), nu de la GISCO, a cărui licență nu permite clar redistribuirea într-un repository public.
 - **INS:** datele sînt sub Licența pentru o Guvernare Deschisă.
-- **Natura 2000:** limitele siturilor fac parte din acte normative, deci sînt libere. Menționăm sursa.
+- **Ariile protejate și Natura 2000:** limitele fac parte din acte normative, deci sînt libere. Menționăm sursa.
 - **OpenStreetMap:** fișierele cu autostrăzi și parcuri eoliene și solare rămîn sub ODbL.
 
 Textele se scriu la build din `web/src/metoda.ts` și `web/src/indicatori.ts`. Un indicator fără metodă oprește build-ul.
@@ -151,7 +152,7 @@ Culorile UE, temperate:
 
 - **Navigația:** un cerc cu 20 de puncte, ecou al cercului de stele. Fiecare punct este un indicator.
 - **Hărțile Δ:** albastru pentru scădere, neutru pentru stabil, auriu pentru creștere. Rămîne lizibil pentru daltoniști, dar verificăm.
-- **Deschiderea:** prima hartă, Populația.
+- **Deschiderea:** prima hartă, Speranța de viață. Toate hărțile pornesc pe „Schimbarea”, unde există; lumina nopții pornește pe „Atunci și acum”, cu cortina la mijloc.
 - Funcționează pe telefon și respectă setarea de mișcare redusă.
 
 ## 5. Ordinea de lucru

@@ -23,6 +23,7 @@ RAW = Path(__file__).resolve().parents[1] / "data/raw/tempo"
 MAX_CELLS = 25_000
 WORKERS = 4
 AGES = ["Total", "0- 4 ani", "5- 9 ani", "10-14 ani", "65-69 ani", "70-74 ani", "75-79 ani", "80-84 ani", "85 ani si peste"]
+TOATE: list[str] = []  # păstrează și rîndul TOTAL: la POP105A, județele încep în 2012, dar totalul pe țară în 2003
 
 
 def norm(s: str) -> str:
@@ -32,12 +33,16 @@ def norm(s: str) -> str:
 # Pentru fiecare matrice: ce opțiuni păstrăm din dimensiunile ne-geografice.
 MATRICES: dict[str, dict[str, list[str]]] = {
     "POP107D": {"Varste": AGES, "Sexe": ["Total"]},
-    "POP105A": {"Varste": ["Total"], "Sexe": ["Total"], "Medii": ["Total"]},
+    "POP105A": {"Varste": ["Total"], "Sexe": ["Total"], "Medii": ["Total"], "Macroregiuni": TOATE},
     "LOC101B": {"Forme": ["Total"]},
     "FOM104D": {},
     "GOS106B": {},
     "GOS110A": {},
     "TUR104E": {"Tipuri": ["Total"]},
+    "POP309A": {"Sexe": ["Total"]},
+    "POP310E": {},
+    "POP320A": {"Varste": ["Total"], "Sexe": ["Total"]},
+    "POP321A": {"Varste": ["Total"], "Sexe": ["Total"]},
     "POP217A": {"Medii": ["Total"], "Sexe": ["Total"]},
 }
 
@@ -111,7 +116,7 @@ def fetch(code: str) -> pd.DataFrame:
             if len(sel) != len(want):
                 raise RuntimeError(f"{code}/{label}: am găsit {[o['label'] for o in sel]} din {keep}")
         else:
-            sel = [o for o in opts if norm(o["label"]) != "total"] or opts
+            sel = opts if keep is TOATE else [o for o in opts if norm(o["label"]) != "total"] or opts
         parts.append([o["nomItemId"] for o in sel])
 
     li = next((i for i, x in enumerate(labels) if x.startswith(("Localitati", "Municipii"))), None)

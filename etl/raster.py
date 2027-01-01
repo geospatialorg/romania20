@@ -44,7 +44,7 @@ def ramp(a, stops):
     return rgba.round().astype("u1")
 
 
-def webp(rgba, path, calitate=86):
+def webp(rgba, path, calitate=86, alfa=100):
     path.parent.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(rgba, "RGBA").save(path, "WEBP", quality=calitate, method=5)
+    Image.fromarray(rgba, "RGBA").save(path, "WEBP", quality=calitate, alpha_quality=alfa, method=5)
     return path.stat().st_size

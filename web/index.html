@@ -12,11 +12,21 @@
 <main id="scena">
   <section id="harta-zona" aria-label="Hartă">
     <div id="harta"></div>
-    <div id="harta-b" aria-hidden="true"></div>
-    <div id="cortina" role="slider" tabindex="0" aria-label="Poziția comparației" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" hidden><span id="et-a"></span><i></i><span id="et-b"></span></div>
+    <div id="harta-b" aria-hidden="true" hidden></div>
+    <div id="cortina" role="slider" tabindex="0" aria-label="Poziția comparației" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" hidden><i></i></div>
+    <div id="lupa" role="group" tabindex="0" aria-label="Lupa: o miști cu mausul sau cu săgețile" hidden></div>
+    <div id="ani2" role="group" aria-label="Anii comparați" hidden>
+      <label><span>În lupă</span><select id="an-a" aria-label="Anul mai vechi"></select></label>
+      <label><span>În jurul ei</span><select id="an-b" aria-label="Anul mai recent"></select></label>
+    </div>
     <div id="cautare">
       <input id="cauta" type="search" placeholder="Caută localitatea ta" aria-label="Caută localitatea ta" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugestii">
       <ul id="sugestii" role="listbox" hidden></ul>
+    </div>
+    <div id="zoom" role="group" aria-label="Navigarea pe hartă">
+      <button type="button" data-z="1" aria-label="Mărește" title="Mărește"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
+      <button type="button" data-z="-1" aria-label="Micșorează" title="Micșorează"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
+      <button type="button" data-z="0" aria-label="Înapoi la toată harta" title="Înapoi la toată harta"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6M5 8.5V16h3.5v-4h3v4H15V8.5"/></svg></button>
     </div>
     <div id="legenda" aria-live="polite"></div>
     <div id="timp">
@@ -29,11 +39,15 @@
     </div>
     <div id="indiciu" hidden></div>
     <p id="mesaj" role="status" hidden></p>
+    <div id="incarca" role="status"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50.0" cy="10.0" r="3.6" style="--i:0"/><circle cx="62.4" cy="12.0" r="3.6" style="--i:1"/><circle cx="73.5" cy="17.6" r="3.6" style="--i:2"/><circle cx="82.4" cy="26.5" r="3.6" style="--i:3"/><circle cx="88.0" cy="37.6" r="3.6" style="--i:4"/><circle cx="90.0" cy="50.0" r="3.6" style="--i:5"/><circle cx="88.0" cy="62.4" r="3.6" style="--i:6"/><circle cx="82.4" cy="73.5" r="3.6" style="--i:7"/><circle cx="73.5" cy="82.4" r="3.6" style="--i:8"/><circle cx="62.4" cy="88.0" r="3.6" style="--i:9"/><circle cx="50.0" cy="90.0" r="3.6" style="--i:10"/><circle cx="37.6" cy="88.0" r="3.6" style="--i:11"/><circle cx="26.5" cy="82.4" r="3.6" style="--i:12"/><circle cx="17.6" cy="73.5" r="3.6" style="--i:13"/><circle cx="12.0" cy="62.4" r="3.6" style="--i:14"/><circle cx="10.0" cy="50.0" r="3.6" style="--i:15"/><circle cx="12.0" cy="37.6" r="3.6" style="--i:16"/><circle cx="17.6" cy="26.5" r="3.6" style="--i:17"/><circle cx="26.5" cy="17.6" r="3.6" style="--i:18"/><circle cx="37.6" cy="12.0" r="3.6" style="--i:19"/><path d="M50 33 67 64H33Z"/></svg><span>Se încarcă harta…</span></div>
   </section>
   <aside id="panou">
     <header>
       <h1>România <span>Δ20</span></h1>
-      <a href="https://geo-spatial.org">geo-spatial.org</a>
+      <div>
+        <button type="button" id="contact-deschide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 4.5h15v11h-15zM3 5l7 6 7-6"/></svg>Contact</button>
+        <a class="sigla" href="https://geo-spatial.org" aria-label="geo-spatial.org" title="geo-spatial.org"><svg viewBox="93.61 -1617.71 47.28 47.22" aria-hidden="true"><path d="M114.5,-1604.15v0.58l-0.87,0.75 -1.21,1.79 -0.23,0.52 0.17,0.75 -0.35,1.21 0.23,0.52 0.58,1.04 1.1,1.16 0.81,0.52 1.16,-0.23 0.64,0.29 0.75,-0.29 1.1,-0.52 0.58,0.46 0.75,0.17 0.46,0.75 -0.23,1.04 0.52,0.69 0.75,1.04 0.12,1.21 -0.35,0.92 -0.12,1.21 0.46,0.69 0.4,1.16 0.06,0.98 0.4,0.75 0.4,1.16 0.46,0.4 1.39,-0.17 1.44,-0.64 0.98,-1.27 0.52,-0.98 0.69,-0.46 0.12,-0.69 0.06,-0.92 1.33,-0.52 0.64,-0.81 -0.17,-1.56 -0.29,-1.33 1.04,-1.04 1.44,-0.98 0.75,-0.52 0.35,-1.1 0.12,-0.92 -1.27,0.46h-0.69l-0.92,-0.81 -1.44,-1.68 -0.69,-1.27 -0.87,-1.44 -0.81,-1.1 -1.21,-0.4 -1.79,-0.69 -0.52,0.17 -0.06,0.64 -1.44,-0.58 -0.98,-0.35 -0.52,-0.75 -0.4,-0.69 -2.19,0.17 -1.62,0.58 -0.92,0.52zM95.91 -1597.04l1.56,0.52 1.39,0.87 0.64,0.35 0.64,-0.17 0.69,0.4 0.35,0.46 -0.23,0.58 0.23,0.17 0.87,0.12 1.39,0.4 1.04,0.17 0.92,0.52h0.87l0.12,0.81 -0.29,0.87 -0.98,0.81 -0.35,1.62 -0.46,0.92 -1.04,0.17 -0.69,0.4 -0.23,0.81 -0.46,0.92 -0.46,0.52 -0.98,-0.4 0.4,0.69 -0.23,0.29 -0.81,-0.17 -0.29,0.29 -1.33,-1.56 -0.98,-1.68 -0.58,-1.96 -0.69,-1.04 -1.44,-1.27 -0.29,-2.37 0.87,-1.5 0.46,-0.98zM111.56 -1613.51l0.98,-0.46 1.27,-0.17 -0.46,0.58 -0.98,0.23 -0.46,0.12zM124.5 -1614.31l-2.48,-0.29 -1.39,0.12 -0.64,0.69 -0.87,0.23 -0.64,0.23 0.4,0.69 0.46,0.23 0.69,-0.29 0.29,0.75 0.52,0.35 0.69,-0.12 0.06,-0.4 0.46,-0.17 -0.52,-0.52 0.23,-0.52h0.46l0.35,-0.4 0.75,0.4 -0.64,0.4 0.23,0.64 0.64,0.29 0.52,0.06 0.12,0.35 -0.64,0.17 -0.58,-0.29 -0.29,0.58 -0.46,0.35 -0.64,-0.23h-0.92l-0.75,-0.35 -0.12,-0.69 -0.52,0.12 0.17,0.75 -0.64,0.35 -0.98,0.64 -0.69,0.4 -0.4,0.29 -0.69,-0.12 0.58,0.58 0.46,0.69 -0.4,0.35 -0.98,-0.12 -0.58,0.17 -0.4,0.69 0.06,0.87 0.52,0.4 0.75,0.23 0.75,-0.17 0.4,-0.75 0.58,-0.87 0.75,-0.4 0.81,0.12 0.52,-0.17 0.46,0.29 0.52,0.69 0.4,0.4 0.52,0.35 -0.46,0.17 -0.52,0.23 0.75,0.17 0.64,-0.4 -0.06,-0.64 -0.75,-0.58 -0.64,-0.58 -0.29,-0.46 0.12,-0.23 0.46,0.06 0.46,0.64 0.69,0.64 0.58,0.12 0.4,1.21 0.52,0.64 0.4,0.12 0.17,-0.17 -0.17,-0.64 -0.06,-0.58 0.52,-0.23 0.64,-0.4 0.35,-0.52 0.69,-0.17 0.69,0.46 0.35,-0.35 0.64,0.06 0.17,0.58 0.23,0.4 0.58,0.35v0.64l-1.04,-0.29 -1.16,-0.52h-0.75l-0.52,-0.12 -0.29,-0.23 -0.46,0.35 0.29,0.64 0.75,0.81 0.75,0.17h0.87l0.58,0.23 -0.12,0.98 -1.04,0.58v0l0.81,1.1 1.44,0.98 0.81,1.16 0.75,0.92 0.58,0.98 0.17,0.35 1.27,-0.06 1.21,-0.64 0.23,-0.4h0.75l0.52,-0.69 -0.64,-0.69 -0.52,-0.35 -0.98,0.12 -0.81,-0.87 -0.58,-0.87 0.29,-0.52 0.92,0.87 0.81,0.4 1.33,0.92 1.39,0.64 1.04,0.81 0.29,-0.58 -1.68,-2.37 -3.23,-4.97 -3.06,-2.6 -2.66,-2.25zM132.76 -1590.58l-0.69,0.64 -0.75,0.29 -0.4,0.92 -0.06,0.81v0.87l0.52,0.35 0.69,-0.64 0.52,-1.21 0.52,-0.87 -0.06,-0.58z" fill="currentColor" stroke="currentColor" stroke-width=".2"/><path d="M94.17,-1593.98v-0.92l0.29,-1.33 0.58,-1.68 0.87,-1.62 1.62,-2.43 1.44,-2.08 2.08,-2.31 2.19,-2.19 2.14,-1.96 2.14,-1.91 2.08,-1.62 1.91,-1.21 1.68,-0.92 1.27,-0.52 1.39,-0.4 1.56,-0.12 1.85,0.29 2.77,1.1 2.48,1.5 2.48,1.96 2.66,2.25 3.29,3.18 2.25,2.6 1.91,2.54 1.56,2.37 0.87,1.56 0.4,1.27 0.17,1.04 0.29,1.5 -0.12,1.21 -0.46,1.73 -0.52,1.44 -1.1,2.02 -2.71,3.35 -1.96,2.43 -1.5,1.56 -1.79,1.68 -2.02,1.91 -1.73,1.56 -2.19,1.5 -1.85,1.16 -1.96,0.87 -1.62,0.52 -1.5,0.12 -1.79,-0.17 -3.06,-1.04 -2.95,-1.73 -3.7,-3 -2.89,-2.66 -1.96,-2.14 -1.96,-2.25 -1.27,-1.62 -1.39,-1.91 -1.16,-1.91 -0.75,-2.19 -0.35,-1.5z" fill="none" stroke="currentColor"/></svg></a>
+      </div>
     </header>
     <nav id="cerc" aria-label="Cei 20 de indicatori"></nav>
     <div id="varianta" role="group" aria-label="Tipul populației" hidden></div>
@@ -41,6 +55,23 @@
     <footer><a href="metodologie.html">Metodologie, surse și licențe</a></footer>
   </aside>
 </main>
+<dialog id="contact" aria-labelledby="contact-titlu">
+  <div>
+    <header><h2 id="contact-titlu">Contact</h2><button type="button" id="contact-inchide" aria-label="Închide">×</button></header>
+    <p>Ne puteți trimite feedback cu privire la această aplicație la <a href="mailto:contact@geo-spatial.org">contact@geo-spatial.org</a>, pe <a href="https://groups.io/g/geo-spatial" target="_blank" rel="noopener">lista de discuții</a>, <a href="https://geospatialorg-1.slack.com/join/shared_invite/zt-cle5seo4-u9Bbr_mSV8R_BiROSGWr2A" target="_blank" rel="noopener">canalul de Slack</a> sau folosind paginile noastre de social media: <a href="https://www.linkedin.com/company/geo-spatial-org" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://www.facebook.com/geospatialorg" target="_blank" rel="noopener">Facebook</a>, <a href="https://mastodon.social/%40geospatialorg" target="_blank" rel="noopener">Mastodon</a> și <a href="https://bsky.app/profile/geo-spatial-org.bsky.social" target="_blank" rel="noopener">BlueSky</a>. Promitem să răspundem la toate mesajele.</p>
+    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="3f02a62b-039d-45bd-8fce-70b77a6da21b">
+      <input type="hidden" name="subject" value="România Δ20: mesaj din aplicație">
+      <input type="checkbox" name="botcheck" class="capcana" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Nume<input type="text" name="name" autocomplete="name" required></label>
+      <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+      <label>Mesaj<textarea name="message" rows="5" required></textarea></label>
+      <button type="submit">Trimite mesajul</button>
+      <small>Formularul trimite mesajul prin serviciul <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a>.</small>
+    </form>
+    <p id="contact-stare" role="status" tabindex="-1"></p>
+  </div>
+</dialog>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
