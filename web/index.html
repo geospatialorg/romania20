@@ -9,6 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%2324407A'/><path d='M16 7 25 24H7Z' fill='none' stroke='%23E3BC55' stroke-width='3'/></svg>">
 </head>
 <body>
+<noscript><style>#incarca{display:none}</style><p style="padding:12px 16px">Harta are nevoie de JavaScript. Fără el poți citi <a href="metodologie.html">metodologia</a> sau <a href="agents.md">descrierea indicatorilor, cu cifre și date</a>.</p></noscript>
 <main id="scena">
   <section id="harta-zona" aria-label="Hartă">
     <div id="harta"></div>
@@ -52,12 +53,27 @@
     <nav id="cerc" aria-label="Cei 20 de indicatori"></nav>
     <div id="varianta" role="group" aria-label="Tipul populației" hidden></div>
     <article id="continut" aria-live="polite"></article>
-    <footer><a href="metodologie.html">Metodologie, surse și licențe</a></footer>
+    <footer><button type="button" id="despre-deschide" class="leg">Despre hartă</button> <a href="metodologie.html">Metodologie, surse și licențe</a></footer>
   </aside>
 </main>
-<dialog id="contact" aria-labelledby="contact-titlu">
+<dialog id="despre" class="fereastra" aria-labelledby="despre-titlu">
   <div>
-    <header><h2 id="contact-titlu">Contact</h2><button type="button" id="contact-inchide" aria-label="Închide">×</button></header>
+    <header><h2 id="despre-titlu" tabindex="-1" autofocus>Ce s-a schimbat în 20 de ani de Uniune Europeană?</h2><button type="button" class="x" data-inchide aria-label="Închide">×</button></header>
+    <p>România a intrat în Uniunea Europeană la 1 ianuarie 2007. România Δ20 compară țara din jurul aderării cu cea de azi, prin 20 de indicatori: de la speranța de viață la lumina nopții.</p>
+    <p><strong>Harta arată ce s-a schimbat, nu de ce.</strong> Unele schimbări țin direct de aderare, ca fondurile europene. Altele au avut și alte cauze: criza din 2009, pandemia, migrația, clima.</p>
+    <h3>Ce e bine să știi</h3>
+    <ul>
+      <li><strong>Anii diferă.</strong> Comparația pornește, de regulă, din 2006. Unele serii ajung în 2026, altele se opresc mai devreme. Anul e scris lîngă fiecare cifră.</li>
+      <li><strong>Nivelul diferă.</strong> Unele date există pentru fiecare localitate, altele doar pe județe sau pe regiuni.</li>
+      <li><strong>Culorile nu dau note.</strong> Unde harta arată creșteri și scăderi, auriul înseamnă creștere, iar albastrul scădere, nu bine sau rău.</li>
+      <li><strong>Datele au limite.</strong> Unele sînt estimări din satelit, iar instituțiile își pot corecta seriile. Limitele fiecărui indicator sînt în <a href="metodologie.html">metodologie</a>.</li>
+    </ul>
+    <div class="butoane"><button type="button" class="plin" data-inchide>Vezi harta</button><button type="button" id="despre-gata">Închide și nu mai afișa</button></div>
+  </div>
+</dialog>
+<dialog id="contact" class="fereastra" aria-labelledby="contact-titlu">
+  <div>
+    <header><h2 id="contact-titlu">Contact</h2><button type="button" class="x" data-inchide aria-label="Închide">×</button></header>
     <p>Ne puteți trimite feedback cu privire la această aplicație la <a href="mailto:contact@geo-spatial.org">contact@geo-spatial.org</a>, pe <a href="https://groups.io/g/geo-spatial" target="_blank" rel="noopener">lista de discuții</a>, <a href="https://geospatialorg-1.slack.com/join/shared_invite/zt-cle5seo4-u9Bbr_mSV8R_BiROSGWr2A" target="_blank" rel="noopener">canalul de Slack</a> sau folosind paginile noastre de social media: <a href="https://www.linkedin.com/company/geo-spatial-org" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://www.facebook.com/geospatialorg" target="_blank" rel="noopener">Facebook</a>, <a href="https://mastodon.social/%40geospatialorg" target="_blank" rel="noopener">Mastodon</a> și <a href="https://bsky.app/profile/geo-spatial-org.bsky.social" target="_blank" rel="noopener">BlueSky</a>. Promitem să răspundem la toate mesajele.</p>
     <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="3f02a62b-039d-45bd-8fce-70b77a6da21b">
@@ -66,7 +82,7 @@
       <label>Nume<input type="text" name="name" autocomplete="name" required></label>
       <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
       <label>Mesaj<textarea name="message" rows="5" required></textarea></label>
-      <button type="submit">Trimite mesajul</button>
+      <button type="submit" class="plin">Trimite mesajul</button>
       <small>Formularul trimite mesajul prin serviciul <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a>.</small>
     </form>
     <p id="contact-stare" role="status" tabindex="-1"></p>

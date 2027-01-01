@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
+import { agenti } from './src/agenti.ts';
 import { cuprins, fise, licente, tehnologii, texteLicente } from './src/metoda.ts';
 
 const cale = (p: string) => new URL(p, import.meta.url).pathname;
@@ -53,6 +54,7 @@ const antet: Plugin = { name: 'antet', configResolved(c) {
     { tag: 'script', attrs: { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-68DEKWGBTM' } },
     { tag: 'script', children: MASURARE },
     { tag: 'link', attrs: { rel: 'canonical', href: url } },
+    { tag: 'link', attrs: { rel: 'alternate', type: 'text/markdown', href: './agents.md', title: 'Descriere pentru agenți AI' } },
     ...meta('name', { author: 'Vasile Crăciunescu' }),
     ...meta('property', { 'og:type': 'website', 'og:site_name': 'geo-spatial.org', 'og:locale': 'ro_RO', 'og:title': titlu, 'og:description': descriere, 'og:url': url,
       'og:image': imagine, 'og:image:type': 'image/jpeg', 'og:image:width': '1200', 'og:image:height': '630', 'og:image:alt': alt }),
@@ -60,5 +62,13 @@ const antet: Plugin = { name: 'antet', configResolved(c) {
   ].map((t) => ({ ...t, injectTo: 'head' as const }));
 } };
 
-export default defineConfig({ base: './', define: { __DATE_V__: JSON.stringify(versiuneDate()) }, plugins: [metodologie, antet], worker: { format: 'es' }, optimizeDeps: { exclude: ['maplibre-gl'] },
+/** Descrierea site-ului pentru agenți AI: `agents.md` și aceeași descriere la adresa consacrată, `llms.txt`. */
+const pentruAgenti: Plugin = { name: 'agenti', generateBundle() {
+  const date = (id: string) => JSON.parse(readFileSync(cale(`./public/data/${id}.json`), 'utf8'));
+  // fără adresa publică, linkurile rămîn relative, ca să nu trimită la localhost
+  const source = agenti(date, process.env.ADRESA ? `${ADRESA}/` : './', 'https://github.com/geospatialorg/romania20');
+  for (const fileName of ['agents.md', 'llms.txt']) this.emitFile({ type: 'asset', fileName, source });
+} };
+
+export default defineConfig({ base: './', define: { __DATE_V__: JSON.stringify(versiuneDate()) }, plugins: [metodologie, antet, pentruAgenti], worker: { format: 'es' }, optimizeDeps: { exclude: ['maplibre-gl'] },
   build: { target: 'es2022', chunkSizeWarningLimit: 1500, rolldownOptions: { input: { harta: cale('./index.html'), metodologie: cale('./metodologie.html') } } } });

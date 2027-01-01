@@ -3,10 +3,12 @@ Description=România Δ20: preia versiunea aprobată
 Requires=docker.service
 After=docker.service network-online.target
 Wants=network-online.target
+# /storage e alt disc; fără el, scriptul nu are ce porni
+RequiresMountsFor=/storage/apps/romania20
 
 [Service]
 Type=oneshot
-ExecStart=/opt/romania-delta20/actualizeaza.sh
+ExecStart=/storage/apps/romania20/actualizeaza.sh
 TimeoutStartSec=10min
 StateDirectory=romania-delta20
 Environment=HOME=/root

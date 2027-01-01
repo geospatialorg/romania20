@@ -9,7 +9,7 @@ COPY web/ ./
 ARG ADRESA=
 RUN npm run build
 # comprimăm o singură dată, aici; PMTiles și WebP rămîn cum sînt
-RUN find dist -type f \( -name '*.js' -o -name '*.css' -o -name '*.html' -o -name '*.json' -o -name '*.geojson' \) -size +1k -exec gzip -9 -k {} +
+RUN find dist -type f \( -name '*.js' -o -name '*.css' -o -name '*.html' -o -name '*.json' -o -name '*.geojson' -o -name '*.md' -o -name '*.txt' \) -size +1k -exec gzip -9 -k {} +
 ARG VERSIUNE=local
 RUN printf '{"versiune":"%s"}\n' "$VERSIUNE" > dist/version.json
 

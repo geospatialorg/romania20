@@ -1,6 +1,6 @@
 # GitHub Actions, pas cu pas
 
-Ghid pentru România Δ20. Partea de server și Cloudflare e în [DEPLOY.md](DEPLOY.md).
+Ghid pentru România Δ20. Planul de publicare e în [DEPLOY.md](DEPLOY.md), iar instalarea serverului în [SERVER.md](SERVER.md).
 
 ## Ideea
 
@@ -22,7 +22,7 @@ ramură ─> pull request ─> CI ─> merge în main ─> CI + imagine în GHCR
                                                         │
               pornești tu „Publică pe site” ─> aprobi ─> eticheta production
                                                         │
-                                          serverul o preia singur, prin tunel
+                                          serverul o preia singur
 ```
 
 GitHub nu intră niciodată pe server și nu are nicio parolă a lui. Doar mută o etichetă. Serverul întreabă, din interior spre exterior, dacă eticheta s-a schimbat. Așa se împacă Actions cu zero trust.
@@ -31,7 +31,7 @@ GitHub nu intră niciodată pe server și nu are nicio parolă a lui. Doar mută
 
 Pornește la fiecare pull request și la fiecare schimbare din `main`.
 
-1. **Cod Python și date:** verifică stilul codului și rulează cele 25 de teste ale datelor. Un an lipsă sau un zero fals oprește totul aici.
+1. **Cod Python și date:** verifică stilul codului și rulează testele datelor. Un an lipsă sau un zero fals oprește totul aici.
 2. **Imagine și test de pornire:** construiește containerul, îl pornește și rulează `deploy/verifica.py`. Construirea verifică și codul TypeScript.
 3. **Publică imaginea în GHCR:** doar pe `main` și doar dacă primele două au trecut. Urcă exact imaginea testată, cu eticheta `sha-` și codul commitului.
 
@@ -131,7 +131,7 @@ git push -u origin main
 - **Prevent self-review:** lasă nebifat dacă ești singur, altfel nu vei putea publica;
 - **Deployment branches:** doar `main`;
 
-Adresa site-ului se pune separat, la **Settings → Secrets and variables → Actions → Variables → New repository variable**: numele `ADRESA`, valoarea de forma `https://delta20.exemplu.ro`. O folosesc două lucruri:
+Adresa site-ului se pune separat, la **Settings → Secrets and variables → Actions → Variables → New repository variable**: numele `ADRESA`, valoarea `https://romania20.geo-spatial.org`. Pune-o înainte de primul push care urmează să fie publicat, fiindcă adresa intră în imagine la construire. O folosesc două lucruri:
 
 - CI-ul, pentru etichetele rețelelor sociale. Facebook sau LinkedIn cer adresa completă a imaginii, deci fără variabilă distribuirea apare fără imagine. După ce o adaugi, rulează din nou CI-ul pe `main`.
 - „Publică pe site”, ca să verifice versiunea ajunsă pe server. Fără ea, publicarea merge, dar primești un avertisment.
@@ -173,12 +173,12 @@ Deschide rularea, apoi jobul roșu; pasul căzut e deja desfăcut.
 | Construiește | `docker compose build` |
 | Verifică | `docker compose up --build -d --wait && python3 deploy/verifica.py` |
 | Nu există imagine pentru… | CI-ul acelui commit nu s-a terminat sau a căzut |
-| Site-ul nu are versiunea… | problema e la server sau tunel, nu în GitHub |
+| Site-ul nu are versiunea… | problema e la server, la nginx sau la certificat, nu în GitHub |
 
 ## Ce nu acoperă
 
 - Aprobarea protejează workflow-ul nostru. Un colaborator cu drept de scriere ar putea încerca să publice o imagine printr-un workflow propriu, de pe altă ramură. De aceea, dă drept de scriere doar celor în care ai încredere și activează autentificarea în doi pași.
-- Dacă un sistem anti-roboți din Cloudflare blochează Actions, ultimul pas din „Publică pe site” va eșua, deși site-ul merge. Atunci exceptăm `/version.json`.
+- Acum subdomeniul duce direct la server. Dacă îl treci vreodată prin Cloudflare și un sistem anti-roboți blochează Actions, ultimul pas din „Publică pe site” va eșua, deși site-ul merge. Atunci exceptăm `/version.json`.
 
 ## Surse
 

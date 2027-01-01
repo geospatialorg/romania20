@@ -1,4 +1,6 @@
 /** Fereastra de contact. Formularul trimite mesajul prin Web3Forms; cheia din pagină e publică prin natura ei. */
+import { inchidere } from './ferestre';
+
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 export function contact() {
@@ -8,11 +10,7 @@ export function contact() {
     if (form.hidden) { form.hidden = false; spune(''); } // după un mesaj trimis, formularul revine gol
     f.showModal();
   });
-  $('contact-inchide').addEventListener('click', () => f.close());
-  // clic pe fundal; apăsarea trebuie să înceapă tot acolo, ca selectarea unui text să nu închidă fereastra
-  let peFundal = false;
-  f.addEventListener('pointerdown', (e) => { peFundal = e.target === f; });
-  f.addEventListener('click', (e) => { if (peFundal && e.target === f) f.close(); });
+  inchidere(f);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault(); if (buton.disabled) return;

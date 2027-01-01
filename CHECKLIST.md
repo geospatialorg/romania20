@@ -88,12 +88,14 @@ Fiecare se bifează după: date descărcate, validate, licență notată, hartă
 - [x] Politică de securitate a conținutului: sînt permise doar OpenFreeMap, Google Analytics și Web3Forms
 - [x] Fereastră de contact cu formular; globul geo-spatial.org în antet; indicator de încărcare
 - [x] Un mesaj de probă trimis prin formular, acceptat de Web3Forms
+- [x] Fereastră de întîmpinare, cu scopul și limitele hărții; se poate închide definitiv
+- [x] `agents.md` și `llms.txt`: descrierea site-ului pentru agenți AI, generată din definițiile hărții
 - [x] Mesajul de probă, găsit în căsuța de e-mail
 
 ## 6. GitHub și CI
 - [x] Workflow-urile scrise și probate local, inclusiv imaginea x86 (`.github/workflows/`)
 - [x] Ghid pas cu pas ([docs/GITHUB.md](docs/GITHUB.md))
-- [ ] Variabila `ADRESA`, pentru etichetele sociale
+- [x] Variabila `ADRESA`, pentru etichetele sociale
 - [x] Adresa de e-mail din commituri: Gmail, aleasă de Vasile
 - [x] Primul commit, local
 - [x] Licențele bibliotecilor, publicate cu site-ul
@@ -101,19 +103,22 @@ Fiecare se bifează după: date descărcate, validate, licență notată, hartă
 - [x] CI la fiecare PR: lint, tipuri, teste, validarea datelor, build, test de pornire
 - [ ] Ramura `main` protejată
 - [x] Imaginea publicată în GHCR, etichetată cu codul commitului
-- [ ] Mediul `production` cu aprobare manuală
+- [x] Mediul `production` cu aprobare manuală, doar din `main`; imaginea din GHCR e publică
 
 ## 7. Serverul
-- [ ] Clarificat cine administrează Cloudflare și ce rulează deja pe server
-- [ ] Tunel și hostname public
-- [ ] `compose` pe server, fără porturi publicate
+- [x] Serverul ales: cel cu celelalte servicii geo-spatial.org, cu nginx în loc de tunel Cloudflare; citit, nemodificat
+- [x] Subdomeniul `romania20.geo-spatial.org` duce la server
+- [x] Configurația nginx, `compose` și ghidul pentru noul server, probate local
+- [ ] Certificat HTTPS și nginx activat pe server
+- [ ] `compose` pe server, cu portul deschis doar local
 - [x] Scriptul, timerul și `compose` pentru server, probate pe un server simulat
 - [ ] Instalarea pe serverul real, după `docs/SERVER.md`
 - [ ] Primul deploy automat, verificat prin `version.json`
 - [ ] Revenirea la versiunea anterioară, testată efectiv
 
 ## 8. Lansarea
-- [ ] Cache și antete de securitate în Cloudflare
+- [x] Cache și antete de securitate: în container; HSTS în nginx-ul serverului
+- [ ] Antetele și HTTPS verificate pe adresa publică, cu `deploy/verifica.py`
 - [ ] Test de încărcare și monitorizare
 - [ ] Statistici de trafic fără cookie-uri
 - [ ] Articol pe geo-spatial.org

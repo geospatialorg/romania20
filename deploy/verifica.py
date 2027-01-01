@@ -34,6 +34,7 @@ ok("pagina principală", s == 200 and "Δ20" in pagina, s)
 ok("harta de comparație pornește ascunsă", re.search(r'id="harta-b"[^>]*\shidden', pagina))  # altfel acoperă jumătate din hartă
 for a in ("Content-Security-Policy", "X-Content-Type-Options", "Referrer-Policy", "Permissions-Policy"):
     ok(f"antet {a}", a in h)
+ok("fereastra de întîmpinare", re.search(r'<dialog id="despre"(?![^>]*\sopen)', pagina) and "nu mai afișa" in pagina)
 ok("formularul de contact, permis de politica de securitate", "https://api.web3forms.com/submit" in pagina and "https://api.web3forms.com" in h["Content-Security-Policy"])
 ok("serverul nu își spune versiunea", not re.search(r"\d", h.get("Server", "")), h.get("Server"))
 ok("pagina se reverifică mereu", h["Cache-Control"] == "no-cache", h["Cache-Control"])
@@ -49,6 +50,13 @@ for nume, p in (("harta", pagina), ("metodologia", m.decode())):
 print("       adresa din etichete:", e["og:url"])
 s, h, b = cere("/" + e["og:image"].rsplit("/", 1)[1])
 ok("imaginea de distribuire", s == 200 and h["Content-Type"] == "image/jpeg" and 20_000 < len(b) < 600_000, (s, len(b)))
+
+s, h, a = cere("/agents.md")
+ok("agents.md, cu 20 de indicatori", s == 200 and h["Content-Type"].startswith("text/markdown") and len(re.findall(r"^#### \d+\. ", a.decode(), re.MULTILINE)) == 20, (s, h["Content-Type"]))
+ok("agents.md, aceeași descriere în llms.txt și AGENTS.md", cere("/llms.txt")[2] == a == cere("/AGENTS.md")[2])
+ok("agents.md, anunțat în ambele pagini", all('type="text/markdown" href="./agents.md"' in p for p in (pagina, m.decode())))
+for f in sorted(set(re.findall(r"\]\([^)]*?(data/[a-z-]+\.json)\)", a.decode()))):
+    ok(f"agents.md: {f}", cere("/" + f)[0] == 200)
 
 ok("licențele bibliotecilor", m.decode().count("<pre>") >= 20 and "maplibre-gl" in m.decode())
 

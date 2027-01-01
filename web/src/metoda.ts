@@ -1,7 +1,7 @@
 import { SCHIMBAREA_LUMINII, INDICATORI } from './indicatori.ts';
 
 /** Condițiile fiecărei surse, așa cum erau afișate pe 31 decembrie 2026. */
-const LICENTE: Record<string, { nume: string; pentru: string; conditii: string; url: string }> = {
+export const LICENTE: Record<string, { nume: string; pentru: string; conditii: string; url: string }> = {
   ins: { nume: 'Institutul Național de Statistică, TEMPO', pentru: 'populație, îmbătrînire, speranța de viață, salariați, turism, locuințe, apă și canalizare',
     conditii: 'Licența pentru o Guvernare Deschisă: reutilizare permisă, inclusiv comercială, cu menționarea sursei.', url: 'https://insse.ro/cms/ro/content/copyrightro-0' },
   eurostat: { nume: 'Eurostat', pentru: 'migrația din explicațiile de la populație, românii din Europa, PIB, internet, zboruri, puterea eoliană și solară, terenul acoperit (a doua estimare), valorile naționale ale speranței de viață',
@@ -20,7 +20,7 @@ const LICENTE: Record<string, { nume: string; pentru: string; conditii: string; 
 };
 
 /** `perioada` se completează din fișierul de date; aici apare doar cînd acesta nu spune totul. */
-const METODA: Record<string, { nivel: string; surse: string[]; perioada?: string; metoda: string; limite?: string; faraNota?: boolean; linkuri?: [string, string][] }> = {
+export const METODA: Record<string, { nivel: string; surse: string[]; perioada?: string; metoda: string; limite?: string; faraNota?: boolean; linkuri?: [string, string][] }> = {
   populatie: { nivel: 'județ pentru populația rezidentă; localitate după domiciliu', surse: ['ins', 'eurostat'], perioada: '2012–2026 rezidentă, pe județe; 2006–2026 după domiciliu',
     metoda: 'Afișăm două măsuri. Populația rezidentă vine din tabelul INS TEMPO POP105A, pe județe, iar cea după domiciliu din POP107D, pe localități. La „An cu an”, culoarea arată numărul de locuitori; la „Schimbarea”, diferența în procente față de primul an. Explicațiile folosesc tabelele INS TEMPO POP310E și POP309A (mutarea domiciliului din și în străinătate), POP321A și POP320A (migrația pe cel puțin 12 luni) și tabelele Eurostat migr_pop1ctz, migr_pop3ctb, migr_imm1ctz și demo_gind. Numărul redobîndirilor de cetățenie și al actelor anulate vine din presă, care citează autoritățile.',
     limite: 'INS nu publică țara din care vin cei care își stabilesc domiciliul în România, așa că nu putem spune cîți sînt din Republica Moldova. Printre ei pot fi și români întorși în țară. Fișa localității îi amintește doar acolo unde ating cel puțin 5% din populația din 2026. INS publică populația rezidentă pe județe abia din 2012, iar totalul pe țară din 2003; de aceea graficul începe în 2006, iar harta în 2012. Județele sînt colorate după numărul de locuitori, nu după densitate, așa că cele întinse par mai importante decît sînt.' },

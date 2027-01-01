@@ -1,4 +1,13 @@
-# GitHub Actions, Cloudflare Tunnel și zero trust
+# GitHub Actions, serverul și zero trust
+
+> **Hotărîrea din 1 ianuarie 2027:** harta se instalează pe serverul care găzduiește deja alte site-uri geo-spatial.org, la `romania20.geo-spatial.org`. Vizitatorii intră prin nginx, nu prin tunel Cloudflare. Restul nu se schimbă: serverul își ia singur versiunea aprobată (varianta A), iar GitHub nu primește acces la el.
+
+```
+vizitator ──443──> nginx, pe server ──127.0.0.1:5322──> container web
+server ──cere──> imaginea „production” din GHCR
+```
+
+Spre deosebire de tunel, serverul are porturile 80 și 443 deschise spre internet. Ele există oricum, pentru celelalte site-uri, și nu dau acces la publicare. Tunelul rămîne descris mai jos, pentru un alt server.
 
 ## Problema
 
@@ -42,7 +51,7 @@ Workflow-urile sînt explicate pas cu pas în [GITHUB.md](GITHUB.md).
 
 - Serverul web rulează ca utilizator 101, cu sistem de fișiere doar pentru citire și fără privilegii.
 - Harta poate fi inclusă în alte pagini doar de pe `geo-spatial.org` și subdomeniile lui (`frame-ancestors` din `nginx.conf`).
-- HSTS se activează în Cloudflare, nu în container.
+- HSTS se activează la intrare, în nginx-ul serverului sau în Cloudflare, nu în container.
 - Google Analytics folosește ID-ul geo-spatial.org și nu măsoară vizitele de pe localhost. Scripturile sînt în `web/vite.config.ts`, iar amprentele lor în `nginx.conf`; se schimbă împreună, altfel `deploy/verifica.py` dă eroare.
 - Versiunea se dă la construire: `VERSIUNE=abc123 docker compose build`.
 
@@ -50,14 +59,17 @@ Workflow-urile sînt explicate pas cu pas în [GITHUB.md](GITHUB.md).
 
 Fișierele sînt în `deploy/server`, iar pașii de instalare în [SERVER.md](SERVER.md):
 
-- `compose.yml`: site-ul și, opțional, `cloudflared`; niciun port publicat;
+- `compose.yml`: site-ul, cu portul deschis doar pentru server, și, opțional, `cloudflared`;
+- `romania20.geo-spatial.org.conf`: configurația nginx a serverului: HTTPS, redirecționare și pagina afișată în timpul unei actualizări;
 - `actualizeaza.sh`: preia versiunea aprobată și revine la cea veche dacă noua versiune nu pornește;
 - `romania-delta20.service` și `.timer`: rulează scriptul la 2 minute, cu drepturi restrînse;
-- `exemplu.env`: adresa imaginii. Tokenul tunelului stă separat, în `tunel.token`, doar pe server.
+- `exemplu.env`: adresa imaginii. Dacă folosești tunelul, tokenul lui stă separat, în `tunel.token`, doar pe server.
 
 ### În Cloudflare
 
-În panoul tunelului, la rute, adaugi o aplicație publicată: hostname-ul public trimite la `http://web:8080`. Site-ul e public, deci nu îi pui politică Access. O pui doar pe o eventuală versiune de test.
+Acum ai nevoie doar de înregistrarea DNS a subdomeniului, care există. Las-o „DNS only”: așa certificatul și verificarea de după publicare merg direct la server.
+
+Cu tunel, în panoul tunelului, la rute, adaugi o aplicație publicată: hostname-ul public trimite la `http://web:8080`. Site-ul e public, deci nu îi pui politică Access. O pui doar pe o eventuală versiune de test.
 
 ### În GitHub
 

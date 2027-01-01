@@ -1,10 +1,11 @@
-# Pe server, în /opt/romania-delta20. Niciun port publicat: site-ul e accesibil doar prin tunel.
+# Pe server, în /storage/apps/romania20. Portul e deschis doar pentru server: vizitatorii trec prin nginx sau prin tunel.
 name: romania-delta20
 services:
   web:
     image: ${IMAGINE:?Completează IMAGINE în .env}:activ # etichetă locală, pusă de actualizeaza.sh
     pull_policy: never
     restart: unless-stopped
+    ports: ["127.0.0.1:5322:8080"] # nu scoate 127.0.0.1: Docker ar deschide portul pe toate adresele, ocolind ufw
     read_only: true
     tmpfs: ["/tmp:size=16m,mode=1777,noexec,nosuid,nodev"]
     cap_drop: [ALL]
@@ -13,7 +14,7 @@ services:
     pids_limit: 50
     logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
 
-  # Pornește doar cu COMPOSE_PROFILES=tunel în .env. Dacă serverul are deja un cloudflared, vezi docs/SERVER.md.
+  # Nefolosit cît timp intrarea e prin nginx. Pornește doar cu COMPOSE_PROFILES=tunel în .env; vezi docs/SERVER.md.
   cloudflared:
     image: cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
     profiles: [tunel]

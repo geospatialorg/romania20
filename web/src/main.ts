@@ -6,6 +6,7 @@ import { Vedere, stil, valoare, totaluri, type Loc } from './harta';
 import { deseneaza, marcheaza, tabel } from './grafic';
 import { fisier } from './fisier';
 import { contact } from './contact';
+import { despre } from './ferestre';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -411,5 +412,5 @@ async function porneste() {
   } else if (ales) alege(ales);
   if (import.meta.env.DEV) Object.assign(window, { A, vedereB: () => B });
 }
-contact();
+contact(); despre();
 porneste().catch((e) => { console.error(e); gataIncarcarea(); mesaj('Harta nu a pornit. Reîncarcă pagina.'); });
