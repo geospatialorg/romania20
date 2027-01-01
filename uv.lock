@@ -1412,6 +1412,8 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "numpy" },
+    { name = "pillow" },
     { name = "pytest" },
     { name = "ruff" },
 ]
@@ -1434,6 +1436,8 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "numpy" },
+    { name = "pillow" },
     { name = "pytest" },
     { name = "ruff" },
 ]

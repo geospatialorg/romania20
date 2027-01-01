@@ -5,6 +5,6 @@ license = "MIT"
 requires-python = ">=3.12"
 dependencies = ["requests", "pandas", "geopandas", "rasterio", "numpy", "shapely", "pillow", "pyogrio", "xarray", "zarr>=3", "fsspec", "aiohttp"]
 [dependency-groups]
-dev = ["pytest", "ruff"]
+dev = ["numpy", "pillow", "pytest", "ruff"]
 [tool.uv]
 package = false
