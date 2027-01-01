@@ -131,7 +131,7 @@ git push -u origin main
 - **Prevent self-review:** lasă nebifat dacă ești singur, altfel nu vei putea publica;
 - **Deployment branches:** doar `main`;
 
-Adresa site-ului se pune separat, la **Settings → Secrets and variables → Actions → Variables → New repository variable**: numele `ADRESA`, valoarea `https://romania20.geo-spatial.org`. Pune-o înainte de primul push care urmează să fie publicat, fiindcă adresa intră în imagine la construire. O folosesc două lucruri:
+Adresa site-ului se pune separat, la **Settings → Secrets and variables → Actions → Variables → New repository variable**: numele `ADRESA`, valoarea `https://romania20.geo-spatial.org`, cu tot cu `https://`; altfel construirea se oprește. Pune-o înainte de primul push care urmează să fie publicat, fiindcă adresa intră în imagine la construire. O folosesc două lucruri:
 
 - CI-ul, pentru etichetele rețelelor sociale. Facebook sau LinkedIn cer adresa completă a imaginii, deci fără variabilă distribuirea apare fără imagine. După ce o adaugi, rulează din nou CI-ul pe `main`.
 - „Publică pe site”, ca să verifice versiunea ajunsă pe server. Fără ea, publicarea merge, dar primești un avertisment.

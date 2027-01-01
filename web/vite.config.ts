@@ -36,6 +36,7 @@ function biblioteci() {
 
 // Rețelele sociale cer adrese complete, deci imaginea de distribuire are nevoie de adresa publică a site-ului.
 const ADRESA = (process.env.ADRESA || 'http://localhost:5322').replace(/\/+$/, '');
+if (!/^https?:\/\/[^/\s]+/.test(ADRESA)) throw new Error(`ADRESA trebuie să înceapă cu https://, dar este „${ADRESA}”`);
 // Amprentele acestor două texte apar în politica de securitate din deploy/nginx.conf; dacă le schimbi, schimbă-le și acolo.
 const ANALYTICS = 'window.dataLayer=window.dataLayer||[],"function"!=typeof window.gtag&&(window.gtag=function(){window.dataLayer.push(arguments)})';
 // Aceeași proprietate ca geo-spatial.org. Vizitele de pe localhost nu se măsoară.
