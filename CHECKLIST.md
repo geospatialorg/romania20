@@ -101,7 +101,7 @@ Fiecare se bifează după: date descărcate, validate, licență notată, hartă
 - [x] Licențele bibliotecilor, publicate cu site-ul
 - [x] Repository creat și cod urcat: [geospatialorg/romania20](https://github.com/geospatialorg/romania20)
 - [x] CI la fiecare PR: lint, tipuri, teste, validarea datelor, build, test de pornire
-- [ ] Ramura `main` protejată
+- [x] Ramura `main` protejată: schimbările trec prin pull request, cu testele trecute
 - [x] Imaginea publicată în GHCR, etichetată cu codul commitului
 - [x] Mediul `production` cu aprobare manuală, doar din `main`; imaginea din GHCR e publică
 
@@ -114,7 +114,7 @@ Fiecare se bifează după: date descărcate, validate, licență notată, hartă
 - [x] Scriptul, timerul și `compose` pentru server, probate pe un server simulat
 - [x] Instalarea pe serverul real, după `docs/SERVER.md`
 - [x] Primul deploy automat, verificat prin `version.json`
-- [ ] Revenirea la versiunea anterioară, testată efectiv
+- [x] Revenirea la versiunea anterioară, testată efectiv
 
 Mutarea pe mașina cu Zero Trust, începută pe 2 ianuarie 2027:
 
@@ -122,7 +122,7 @@ Mutarea pe mașina cu Zero Trust, începută pe 2 ianuarie 2027:
 - [x] Tokenul tunelului pus pe mașină și `cloudflared` pornit de `compose`
 - [x] Toate verificările, pe un subdomeniu de probă; reguli Cloudflare doar pentru hartă (fără modificarea paginilor, https, HSTS)
 - [x] `romania20.geo-spatial.org` mutat pe tunel; toate verificările trec pe adresa publică
-- [ ] O publicare de probă din GitHub, prin tunel
+- [x] O publicare de probă din GitHub, prin tunel
 - [ ] Serverul vechi curățat, după cîteva zile
 
 ## 8. Lansarea

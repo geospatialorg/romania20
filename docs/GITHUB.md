@@ -117,7 +117,7 @@ git push -u origin main
 
 ### 5. Protejează `main`
 
-**Settings → Rules → Rulesets**, un ruleset nou pentru ramura implicită:
+**Settings → Rules → Rulesets → New ruleset → Import a ruleset**, cu fișierul [ramura-main.json](ramura-main.json). Verifici și apeși **Create**. Regulile lui, pentru ramura implicită:
 
 - interzice ștergerea și force push;
 - cere pull request; dacă lucrezi singur, pune 0 aprobări, fiindcă nu îți poți aproba propriul pull request;

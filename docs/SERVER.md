@@ -220,9 +220,9 @@ Mai devreme, pe un Ubuntu 24.04 simulat, cu systemd, Docker 29 și un registru l
 
 Pe serverul real, la instalarea din 1 ianuarie 2027: descărcarea din GHCR, certificatul și proba de reînnoire, nginx 1.18, timerul și toate verificările pe adresa publică.
 
-Pe mașina cu tunel, din 2 ianuarie 2027, cu Ubuntu 26.04: instalarea, timerul, tunelul, cele trei reguli și mutarea adresei, cu toate verificările pe adresa publică.
+Pe mașina cu tunel, din 2 ianuarie 2027, cu Ubuntu 26.04: instalarea, timerul, tunelul, cele trei reguli, mutarea adresei, o publicare din GitHub și revenirea la versiunea dinainte, cu toate verificările pe adresa publică.
 
-**Nu am probat:** revenirea la o versiune mai veche pe serverul real și o publicare din GitHub prin tunel.
+**Nu am probat** pe serverul real revenirea automată după o versiune care nu pornește; a mers doar pe serverul simulat.
 
 ## Surse
 
