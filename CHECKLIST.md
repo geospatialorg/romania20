@@ -109,16 +109,25 @@ Fiecare se bifează după: date descărcate, validate, licență notată, hartă
 - [x] Serverul ales: cel cu celelalte servicii geo-spatial.org, cu nginx în loc de tunel Cloudflare; citit, nemodificat
 - [x] Subdomeniul `romania20.geo-spatial.org` duce la server
 - [x] Configurația nginx, `compose` și ghidul pentru noul server, probate local
-- [ ] Certificat HTTPS și nginx activat pe server
-- [ ] `compose` pe server, cu portul deschis doar local
+- [x] Certificat HTTPS și nginx activat pe server
+- [x] `compose` pe server, cu portul deschis doar local
 - [x] Scriptul, timerul și `compose` pentru server, probate pe un server simulat
-- [ ] Instalarea pe serverul real, după `docs/SERVER.md`
-- [ ] Primul deploy automat, verificat prin `version.json`
+- [x] Instalarea pe serverul real, după `docs/SERVER.md`
+- [x] Primul deploy automat, verificat prin `version.json`
 - [ ] Revenirea la versiunea anterioară, testată efectiv
 
+Mutarea pe mașina cu Zero Trust, începută pe 2 ianuarie 2027:
+
+- [x] Containerul și timerul instalate pe mașina nouă, în paralel cu serverul actual
+- [x] Tokenul tunelului pus pe mașină și `cloudflared` pornit de `compose`
+- [x] Toate verificările, pe un subdomeniu de probă; reguli Cloudflare doar pentru hartă (fără modificarea paginilor, https, HSTS)
+- [x] `romania20.geo-spatial.org` mutat pe tunel; toate verificările trec pe adresa publică
+- [ ] O publicare de probă din GitHub, prin tunel
+- [ ] Serverul vechi curățat, după cîteva zile
+
 ## 8. Lansarea
-- [x] Cache și antete de securitate: în container; HSTS în nginx-ul serverului
-- [ ] Antetele și HTTPS verificate pe adresa publică, cu `deploy/verifica.py`
+- [x] Cache și antete de securitate: în container; HSTS în Cloudflare
+- [x] Antetele și HTTPS verificate pe adresa publică, cu `deploy/verifica.py`
 - [ ] Test de încărcare și monitorizare
 - [ ] Statistici de trafic fără cookie-uri
 - [ ] Articol pe geo-spatial.org

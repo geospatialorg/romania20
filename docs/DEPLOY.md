@@ -1,13 +1,13 @@
 # GitHub Actions, serverul și zero trust
 
-> **Hotărîrea din 1 ianuarie 2027:** harta se instalează pe serverul care găzduiește deja alte site-uri geo-spatial.org, la `romania20.geo-spatial.org`. Vizitatorii intră prin nginx, nu prin tunel Cloudflare. Restul nu se schimbă: serverul își ia singur versiunea aprobată (varianta A), iar GitHub nu primește acces la el.
+> **Din 2 ianuarie 2027**, harta merge pe o mașină cu Zero Trust, prin tunel Cloudflare, la `romania20.geo-spatial.org`. Prima instalare, din 1 ianuarie, a fost pe un server cu nginx; fișierele ei rămîn valabile. Pașii pentru ambele sînt în [SERVER.md](SERVER.md).
 
 ```
-vizitator ──443──> nginx, pe server ──127.0.0.1:5322──> container web
+vizitator ──443──> Cloudflare <══ tunel inițiat de server ══ cloudflared ──> container web
 server ──cere──> imaginea „production” din GHCR
 ```
 
-Spre deosebire de tunel, serverul are porturile 80 și 443 deschise spre internet. Ele există oricum, pentru celelalte site-uri, și nu dau acces la publicare. Tunelul rămîne descris mai jos, pentru un alt server.
+Tunelul e deschis de server spre exterior, deci harta nu cere niciun port deschis spre internet. Varianta cu nginx folosește porturile 80 și 443 ale serverului; nici ea nu dă acces la publicare.
 
 ## Problema
 

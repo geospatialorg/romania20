@@ -173,7 +173,7 @@ Deschide rularea, apoi jobul roșu; pasul căzut e deja desfăcut.
 | Construiește | `docker compose build` |
 | Verifică | `docker compose up --build -d --wait && python3 deploy/verifica.py` |
 | Nu există imagine pentru… | CI-ul acelui commit nu s-a terminat sau a căzut |
-| Site-ul nu are versiunea… | problema e la server, la nginx sau la certificat, nu în GitHub |
+| Site-ul nu are versiunea… | problema e la server sau la tunelul Cloudflare, nu în GitHub |
 
 ## Ce nu acoperă
 

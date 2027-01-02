@@ -110,7 +110,7 @@ Site static, fără bază de date și fără API propriu: ieftin, rapid și greu
 
 ```
 surse online ─┐
-              ├─> etl/ (Python) ─> date validate ─> web/ (statice) ─> container ─> nginx, pe server
+              ├─> etl/ (Python) ─> date validate ─> web/ (statice) ─> container ─> tunel Cloudflare
 surse locale ─┘
 ```
 
@@ -170,6 +170,6 @@ Culorile UE, temperate:
 2. Lansare în etape sau o singură lansare?
 3. ~~Repository public?~~ Da, cu licență MIT pentru cod; datele au condițiile din [DATE.md](../DATE.md).
 4. Ce adresă: `delta20.geo-spatial.org` sau o cale pe site-ul existent?
-5. ~~Cine administrează Cloudflare și rulează deja `cloudflared` pe server?~~ Rezolvat: alt server, cu nginx, fără tunel ([SERVER.md](SERVER.md)).
+5. ~~Cine administrează Cloudflare și rulează deja `cloudflared` pe server?~~ Rezolvat: mașina cu Zero Trust, cu tunel propriu pentru hartă ([SERVER.md](SERVER.md)).
 6. Ortografia textelor din aplicație: „sînt / cînd” sau „sunt / când”?
 7. Doar română sau și engleză?

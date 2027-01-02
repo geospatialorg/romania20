@@ -1,6 +1,6 @@
 # Instalarea pe server
 
-Pașii pentru `romania20.geo-spatial.org`, pe serverul care are deja nginx, Docker și certbot. Serverul își ia singur versiunea aprobată, iar GitHub nu primește acces la el.
+Din 2 ianuarie 2027, `romania20.geo-spatial.org` merge prin [tunel Cloudflare](#pe-un-server-cu-tunel-cloudflare). Pașii de mai jos sînt pentru un server cu nginx, Docker și certbot; cei comuni sînt 1, 2 și timerul. Serverul își ia singur versiunea aprobată, iar GitHub nu primește acces la el.
 
 ```
 vizitator ──443──> nginx ──127.0.0.1:5322──> container
@@ -186,6 +186,22 @@ Aceleași fișiere merg și acolo; lipsesc doar pașii 3 și 4. Dacă folderul e
    sudo docker compose --project-directory /storage/apps/romania20 up -d --wait cloudflared
    ```
 
+Un tunel trebuie să aibă un singur fel de `cloudflared` pornit. Dacă ai rulat și comanda `docker run` afișată de Cloudflare, oprește acel container: nu e în rețeaua hărții și o parte din vizitatori primesc eroarea 502.
+
+### Reguli în Cloudflare
+
+În domeniu, la Rules → Overview → Create rule. Toate au condiția `http.host in {"romania20.geo-spatial.org"}`, ca să nu schimbe celelalte site-uri:
+
+| Tipul regulii | Ce setezi | De ce |
+|---|---|---|
+| Configuration Rule | Email Obfuscation **Off**, Browser Integrity Check **Off** | altfel Cloudflare modifică paginile și respinge programele Python, inclusiv `verifica.py` |
+| Redirect Rule | la condiție adaugi `and not ssl`; Dynamic, 301, `concat("https://", http.host, http.request.uri.path)`, cu Preserve query string | `http` duce la `https` |
+| Response Header Transform Rule | Set static, `Strict-Transport-Security`: `max-age=15552000` | HSTS, pus altfel de nginx |
+
+### Mutarea unei adrese pe tunel
+
+Probează întîi pe un subdomeniu temporar. Apoi completezi aplicația publicată pentru adresa adevărată, notezi înregistrarea A din DNS, o ștergi și salvezi imediat aplicația: Cloudflare creează singur înregistrarea CNAME. Ca să te întorci, pui la loc înregistrarea A.
+
 Serverul are nevoie de conexiuni spre exterior pe 7844, TCP și UDP. Versiunea `cloudflared` e fixată în `compose.yml` și nu se actualizează singură.
 
 ## Ce am probat
@@ -202,7 +218,11 @@ Mai devreme, pe un Ubuntu 24.04 simulat, cu systemd, Docker 29 și un registru l
 - registrul căzut, containerul oprit și repornirea serverului;
 - timerul și ambele variante pentru un `cloudflared` existent, fără tunelul propriu-zis.
 
-**Nu am probat:** pe serverul real, nimic. Nici certbot, nici timerul cu noul folder, nici descărcarea din GHCR, nici un tunel Cloudflare real. Nginx-ul de pe server e 1.18, iar proba a folosit 1.28. Se verifică la instalare, cu comenzile din ghid.
+Pe serverul real, la instalarea din 1 ianuarie 2027: descărcarea din GHCR, certificatul și proba de reînnoire, nginx 1.18, timerul și toate verificările pe adresa publică.
+
+Pe mașina cu tunel, din 2 ianuarie 2027, cu Ubuntu 26.04: instalarea, timerul, tunelul, cele trei reguli și mutarea adresei, cu toate verificările pe adresa publică.
+
+**Nu am probat:** revenirea la o versiune mai veche pe serverul real și o publicare din GitHub prin tunel.
 
 ## Surse
 
